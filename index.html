@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOVEREIGN — King Tate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"></noscript>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --void:#000005;
+  --purple:#7000ff;
+  --blue:#4488ff;
+  --white:#e8e8ff;
+  --gold:#ffcc44;
+  --green:#00ff88;
+  --pink:#ff2878;
+  --red:#ff3344;
+  --surface:#0a0a14;
+  --surface2:#111122;
+  --border:#1a1a33;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--void);}
+body{font-family:'Rajdhani',sans-serif;color:var(--white);}
+
+/* LOADING SCREEN */
+#loader{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:var(–void);z-index:9999;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+overflow:hidden;
+}
+#loader.hide{display:none!important;}
+.loader-particles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.particle{
+position:absolute;width:2px;height:2px;
+background:var(–purple);border-radius:50%;
+animation:floatUp 4s infinite linear;opacity:0;
+}
+@keyframes floatUp{
+0%{transform:translateY(100vh) translateX(0);opacity:0;}
+10%{opacity:0.8;}
+90%{opacity:0.4;}
+100%{transform:translateY(-20px) translateX(20px);opacity:0;}
+}
+.gate-container{position:relative;width:180px;height:180px;margin-bottom:32px;}
+.gate-ring{
+position:absolute;top:50%;left:50%;border-radius:50%;
+border:2px solid var(–purple);transform:translate(-50%,-50%);
+animation:gateExpand 2.5s infinite ease-out;
+}
+.gate-ring:nth-child(1){width:60px;height:60px;animation-delay:0s;border-color:var(–blue);}
+.gate-ring:nth-child(2){width:90px;height:90px;animation-delay:0.4s;}
+.gate-ring:nth-child(3){width:120px;height:120px;animation-delay:0.8s;}
+.gate-ring:nth-child(4){width:160px;height:160px;animation-delay:1.2s;border-color:#4400aa;}
+@keyframes gateExpand{
+0%{opacity:1;transform:translate(-50%,-50%) scale(0.8);}
+100%{opacity:0;transform:translate(-50%,-50%) scale(1.3);}
+}
+.gate-core{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+width:40px;height:40px;border-radius:50%;
+background:radial-gradient(circle,var(–blue),var(–purple));
+box-shadow:0 0 20px var(–purple),0 0 40px var(–blue);
+animation:corePulse 1.5s infinite alternate;
+}
+@keyframes corePulse{
+0%{box-shadow:0 0 20px var(–purple),0 0 40px var(–blue);}
+100%{box-shadow:0 0 40px var(–purple),0 0 80px var(–blue),0 0 120px rgba(112,0,255,0.3);}
+}
+.gate-orbit{
+position:absolute;top:50%;left:50%;
+width:100px;height:100px;
+margin-top:-50px;margin-left:-50px;
+animation:orbit 3s linear infinite;
+}
+.gate-dot{
+position:absolute;top:0;left:50%;margin-left:-4px;
+width:8px;height:8px;border-radius:50%;
+background:var(–blue);
+box-shadow:0 0 10px var(–blue);
+}
+@keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.loader-text{text-align:center;}
+.loader-system{
+font-family:‘Share Tech Mono’,monospace;font-size:11px;
+color:var(–blue);letter-spacing:4px;
+animation:fadeInUp 0.5s 0.3s both;
+}
+.loader-title{
+font-family:‘Orbitron’,monospace;font-size:36px;font-weight:900;
+background:linear-gradient(135deg,var(–purple),var(–blue),var(–white));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+background-clip:text;
+text-shadow:none;letter-spacing:4px;
+animation:fadeInUp 0.6s 0.5s both;
+margin:8px 0;
+}
+.loader-hunter{
+font-family:‘Share Tech Mono’,monospace;font-size:13px;
+color:var(–gold);letter-spacing:3px;
+animation:fadeInUp 0.5s 0.7s both;
+}
+.loader-notice{
+margin:20px 16px 0;padding:12px 16px;
+border:1px solid var(–purple);border-radius:8px;
+background:rgba(112,0,255,0.08);
+animation:fadeInUp 0.5s 0.9s both;
+max-width:320px;
+}
+.loader-notice-label{
+font-family:‘Share Tech Mono’,monospace;font-size:9px;
+color:var(–purple);letter-spacing:3px;margin-bottom:6px;
+}
+.loader-notice-text{
+font-size:13px;color:var(–white);line-height:1.5;
+}
+.loader-quote{
+margin:16px 24px 0;font-size:13px;color:rgba(232,232,255,0.6);
+font-style:italic;text-align:center;
+animation:fadeInUp 0.5s 1.1s both;
+max-width:300px;line-height:1.5;
+}
+.loader-bar-wrap{
+margin:20px 0 0;width:200px;height:3px;
+background:rgba(112,0,255,0.2);border-radius:2px;
+animation:fadeInUp 0.5s 1.3s both;
+}
+.loader-bar{
+height:100%;width:0%;border-radius:2px;
+background:linear-gradient(90deg,var(–purple),var(–blue));
+animation:barFill 2.8s 1.3s forwards;
+}
+@keyframes barFill{to{width:100%;}}
+@keyframes fadeInUp{
+from{opacity:0;transform:translateY(12px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* APP */
+#app{
+display:flex;flex-direction:column;
+width:100%;height:100%;overflow:hidden;
+background:var(–void);
+}
+
+/* HUNTER CARD */
+#hunter-card{
+background:linear-gradient(135deg,var(–surface) 0%,rgba(112,0,255,0.06) 100%);
+border-bottom:1px solid var(–border);
+padding:12px 16px 10px;
+position:relative;overflow:hidden;flex-shrink:0;
+}
+#hunter-card::before{
+content:’’;position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(–purple),var(–blue),transparent);
+}
+.hc-top{display:flex;align-items:flex-start;justify-content:space-between;}
+.hc-left{}
+.hc-name{
+font-family:‘Orbitron’,monospace;font-size:18px;font-weight:900;
+color:var(–white);letter-spacing:2px;line-height:1;
+}
+.hc-class{
+font-family:‘Share Tech Mono’,monospace;font-size:9px;
+color:var(–purple);letter-spacing:2px;margin-top:3px;
+}
+.hc-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.hc-level{
+font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;
+color:var(–white);line-height:1;
+}
+.hc-level-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:rgba(232,232,255,0.4);letter-spacing:2px;}
+.rank-badge{
+font-family:‘Orbitron’,monospace;font-size:9px;font-weight:700;
+padding:3px 8px;border-radius:4px;letter-spacing:2px;
+}
+.rank-E{background:rgba(100,100,100,0.2);color:#888;border:1px solid #444;}
+.rank-D{background:rgba(0,200,100,0.15);color:#00c864;border:1px solid #00c864;}
+.rank-C{background:rgba(0,150,255,0.15);color:#0096ff;border:1px solid #0096ff;}
+.rank-B{background:rgba(150,0,255,0.15);color:#9600ff;border:1px solid #9600ff;}
+.rank-A{background:rgba(112,0,255,0.2);color:var(–purple);border:1px solid var(–purple);box-shadow:0 0 10px rgba(112,0,255,0.3);}
+.rank-S{background:rgba(255,204,68,0.15);color:var(–gold);border:1px solid var(–gold);box-shadow:0 0 12px rgba(255,204,68,0.3);}
+.rank-NL{background:rgba(255,68,68,0.15);color:#ff4444;border:1px solid #ff4444;box-shadow:0 0 14px rgba(255,68,68,0.4);}
+.rank-SM{background:linear-gradient(135deg,rgba(112,0,255,0.3),rgba(68,136,255,0.3));color:var(–white);border:1px solid var(–blue);box-shadow:0 0 20px rgba(112,0,255,0.5);}
+
+.hc-stats{display:flex;gap:6px;margin:10px 0 8px;}
+.stat-box{
+flex:1;padding:5px 4px;text-align:center;
+background:rgba(0,0,0,0.3);border:1px solid var(–border);border-radius:4px;
+}
+.stat-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:rgba(232,232,255,0.4);letter-spacing:1px;}
+.stat-val{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–blue);}
+
+.hc-xp-bar-wrap{height:6px;background:rgba(112,0,255,0.1);border-radius:3px;margin-bottom:8px;position:relative;overflow:hidden;}
+.hc-xp-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(–purple),var(–blue),var(–white));transition:width 0.4s ease;}
+.hc-xp-bar::after{content:’’;position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite;}
+@keyframes shimmer{to{left:200%;}}
+
+.hc-chips{display:flex;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto;}
+.hc-chips::-webkit-scrollbar{display:none;}
+.chip{
+padding:3px 8px;border-radius:12px;white-space:nowrap;
+font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:1px;
+border:1px solid;flex-shrink:0;
+}
+.chip-streak{color:var(–gold);border-color:rgba(255,204,68,0.3);background:rgba(255,204,68,0.08);}
+.chip-xp{color:var(–blue);border-color:rgba(68,136,255,0.3);background:rgba(68,136,255,0.08);}
+.chip-done{color:var(–green);border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.08);}
+.chip-momentum-red{color:var(–red);border-color:rgba(255,51,68,0.3);background:rgba(255,51,68,0.08);}
+.chip-momentum-gold{color:var(–gold);border-color:rgba(255,204,68,0.3);background:rgba(255,204,68,0.08);}
+.chip-momentum-green{color:var(–green);border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.08);}
+
+.hc-scores{display:flex;gap:8px;}
+.score-item{flex:1;text-align:center;}
+.score-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:rgba(232,232,255,0.4);letter-spacing:1px;}
+.score-val{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;}
+
+/* NAV */
+#tab-bar{
+display:flex;overflow-x:auto;border-bottom:1px solid var(–border);
+background:var(–surface);flex-shrink:0;
+}
+#tab-bar::-webkit-scrollbar{display:none;}
+.tab-btn{
+padding:8px 14px;white-space:nowrap;font-family:‘Share Tech Mono’,monospace;
+font-size:10px;letter-spacing:2px;color:rgba(232,232,255,0.4);
+background:transparent;border:none;cursor:pointer;
+border-bottom:2px solid transparent;transition:all 0.2s;flex-shrink:0;
+}
+.tab-btn.active{color:var(–purple);border-bottom-color:var(–purple);}
+.tab-btn:active{opacity:0.7;}
+
+#bottom-nav{
+display:flex;background:var(–surface);border-top:1px solid var(–border);
+flex-shrink:0;overflow-x:auto;
+}
+#bottom-nav::-webkit-scrollbar{display:none;}
+.bnav-btn{
+flex:1;min-width:52px;padding:8px 2px 6px;
+display:flex;flex-direction:column;align-items:center;gap:2px;
+background:transparent;border:none;cursor:pointer;
+font-family:‘Share Tech Mono’,monospace;font-size:7px;
+letter-spacing:1px;color:rgba(232,232,255,0.3);transition:all 0.2s;
+}
+.bnav-btn.active{color:var(–purple);}
+.bnav-btn .bicon{font-size:16px;}
+
+/* CONTENT AREA */
+#content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+#content::-webkit-scrollbar{display:none;}
+.tab-panel{display:none;padding:16px;padding-bottom:20px;}
+.tab-panel.active{display:block;}
+
+/* SHARED COMPONENTS */
+.section-title{
+font-family:‘Orbitron’,monospace;font-size:11px;font-weight:700;
+color:var(–purple);letter-spacing:3px;
+margin-bottom:12px;padding-bottom:6px;
+border-bottom:1px solid rgba(112,0,255,0.2);
+display:flex;align-items:center;gap:8px;
+}
+.section-title::before{content:‘◈’;color:var(–blue);}
+
+.card{
+background:var(–surface);border:1px solid var(–border);
+border-radius:10px;padding:14px;margin-bottom:12px;
+position:relative;overflow:hidden;
+}
+.card::before{
+content:’’;position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(–purple),transparent);
+opacity:0.4;
+}
+
+.quest-group{margin-bottom:16px;}
+.quest-group-title{
+font-family:‘Share Tech Mono’,monospace;font-size:9px;
+color:rgba(232,232,255,0.4);letter-spacing:3px;
+margin-bottom:8px;padding:4px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.quest-item{
+display:flex;align-items:flex-start;gap:10px;
+padding:10px 12px;border-radius:8px;margin-bottom:6px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);
+cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;
+}
+.quest-item.done{background:rgba(0,255,136,0.04);border-color:rgba(0,255,136,0.2);}
+.quest-item.critical{border-left:3px solid var(–red);}
+.quest-check{
+width:20px;height:20px;border-radius:4px;flex-shrink:0;
+border:2px solid var(–border);display:flex;align-items:center;justify-content:center;
+transition:all 0.2s;margin-top:1px;
+}
+.quest-item.done .quest-check{background:var(–green);border-color:var(–green);}
+.quest-check-inner{color:#000;font-size:12px;font-weight:900;display:none;}
+.quest-item.done .quest-check-inner{display:block;}
+.quest-text{flex:1;}
+.quest-name{font-size:13px;color:var(–white);line-height:1.4;}
+.quest-item.done .quest-name{color:rgba(232,232,255,0.4);text-decoration:line-through;}
+.quest-xp{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–blue);margin-top:2px;}
+.quest-critical-tag{
+font-family:‘Share Tech Mono’,monospace;font-size:8px;
+color:var(–red);letter-spacing:1px;margin-top:2px;
+}
+
+.btn{
+padding:10px 20px;border-radius:8px;border:none;cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:11px;font-weight:700;
+letter-spacing:2px;transition:all 0.2s;
+}
+.btn-primary{
+background:linear-gradient(135deg,var(–purple),var(–blue));
+color:var(–white);box-shadow:0 4px 20px rgba(112,0,255,0.3);
+}
+.btn-primary:active{transform:scale(0.97);}
+.btn-ghost{
+background:transparent;color:var(–purple);
+border:1px solid var(–purple);
+}
+.btn-green{
+background:rgba(0,255,136,0.1);color:var(–green);
+border:1px solid rgba(0,255,136,0.3);
+font-family:‘Share Tech Mono’,monospace;font-size:11px;
+}
+.btn-pink{
+background:rgba(255,40,120,0.1);color:var(–pink);
+border:1px solid rgba(255,40,120,0.3);
+font-family:‘Share Tech Mono’,monospace;font-size:11px;
+}
+.btn-sm{padding:6px 12px;font-size:9px;}
+
+input,textarea,select{
+background:rgba(0,0,0,0.4);border:1px solid var(–border);
+color:var(–white);border-radius:6px;padding:10px 12px;
+font-family:‘Rajdhani’,sans-serif;font-size:14px;width:100%;
+outline:none;transition:border-color 0.2s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(–purple);}
+textarea{resize:none;min-height:80px;}
+select option{background:var(–surface);}
+label{
+display:block;font-family:‘Share Tech Mono’,monospace;font-size:9px;
+color:rgba(232,232,255,0.5);letter-spacing:2px;margin-bottom:6px;
+}
+
+.progress-bar-wrap{height:8px;background:rgba(0,0,0,0.4);border-radius:4px;overflow:hidden;margin:6px 0;}
+.progress-bar{height:100%;border-radius:4px;transition:width 0.4s ease;}
+.progress-purple{background:linear-gradient(90deg,var(–purple),var(–blue));}
+.progress-green{background:linear-gradient(90deg,#00aa55,var(–green));}
+.progress-gold{background:linear-gradient(90deg,#aa8800,var(–gold));}
+.progress-pink{background:linear-gradient(90deg,#aa0044,var(–pink));}
+
+.momentum-bar-wrap{height:12px;background:rgba(0,0,0,0.4);border-radius:6px;overflow:hidden;}
+.momentum-bar{height:100%;border-radius:6px;transition:width 0.4s ease;}
+
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row-label{font-size:13px;color:rgba(232,232,255,0.6);}
+.stat-row-val{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–white);}
+
+.alert-card{
+padding:12px 14px;border-radius:8px;margin-bottom:12px;
+border-left:3px solid;
+}
+.alert-critical{background:rgba(255,51,68,0.08);border-color:var(–red);}
+.alert-warning{background:rgba(255,204,68,0.08);border-color:var(–gold);}
+.alert-good{background:rgba(0,255,136,0.06);border-color:var(–green);}
+.alert-info{background:rgba(112,0,255,0.08);border-color:var(–purple);}
+.alert-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;margin-bottom:4px;}
+.alert-text{font-size:13px;line-height:1.5;}
+
+.rate-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.rate-btn{
+padding:8px 12px;border-radius:6px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:rgba(232,232,255,0.5);
+cursor:pointer;font-family:‘Orbitron’,monospace;font-size:12px;font-weight:700;
+transition:all 0.2s;min-width:40px;text-align:center;
+}
+.rate-btn.selected{background:var(–purple);border-color:var(–purple);color:var(–white);box-shadow:0 0 12px rgba(112,0,255,0.4);}
+
+.counter-display{
+font-family:‘Orbitron’,monospace;font-size:48px;font-weight:900;
+color:var(–pink);text-align:center;
+text-shadow:0 0 20px rgba(255,40,120,0.4);
+line-height:1;margin:8px 0;
+}
+.counter-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.counter-btn{
+padding:10px 18px;border-radius:8px;
+background:rgba(255,40,120,0.1);border:1px solid rgba(255,40,120,0.3);
+color:var(–pink);cursor:pointer;font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;
+transition:all 0.2s;
+}
+.counter-btn:active{transform:scale(0.95);background:rgba(255,40,120,0.2);}
+.counter-reset{
+padding:8px 16px;border-radius:6px;
+background:rgba(255,51,68,0.1);border:1px solid rgba(255,51,68,0.2);
+color:var(–red);cursor:pointer;font-family:‘Share Tech Mono’,monospace;font-size:10px;
+}
+
+.creator-toggle{display:flex;gap:8px;margin-bottom:12px;}
+.creator-btn{
+flex:1;padding:8px;border-radius:6px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:rgba(232,232,255,0.5);
+cursor:pointer;font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;
+letter-spacing:1px;transition:all 0.2s;text-align:center;
+}
+.creator-btn.active{background:rgba(112,0,255,0.15);border-color:var(–purple);color:var(–purple);}
+
+.copy-btn{
+padding:5px 10px;border-radius:4px;
+background:rgba(68,136,255,0.1);border:1px solid rgba(68,136,255,0.3);
+color:var(–blue);cursor:pointer;font-family:‘Share Tech Mono’,monospace;font-size:9px;
+letter-spacing:1px;transition:all 0.2s;
+}
+.copy-btn:active{background:rgba(68,136,255,0.25);}
+
+.response-card{
+background:rgba(0,0,0,0.3);border:1px solid var(–border);
+border-radius:8px;padding:12px;margin-bottom:8px;
+}
+.response-intent{
+font-family:‘Share Tech Mono’,monospace;font-size:9px;
+color:var(–pink);letter-spacing:2px;margin-bottom:8px;
+}
+.response-text{font-size:13px;color:var(–white);line-height:1.5;margin-bottom:8px;}
+
+.milestone-item{
+display:flex;align-items:center;gap:10px;padding:10px 12px;
+border-radius:8px;margin-bottom:6px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);
+cursor:pointer;transition:all 0.2s;
+}
+.milestone-item.done{background:rgba(255,204,68,0.04);border-color:rgba(255,204,68,0.2);}
+.milestone-check{width:20px;height:20px;border-radius:50%;border:2px solid var(–border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.milestone-item.done .milestone-check{background:var(–gold);border-color:var(–gold);}
+.milestone-text{flex:1;font-size:13px;}
+.milestone-item.done .milestone-text{color:rgba(232,232,255,0.4);text-decoration:line-through;}
+.milestone-xp{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–gold);}
+
+.law-card{
+background:rgba(0,0,0,0.3);border:1px solid rgba(112,0,255,0.15);
+border-radius:8px;padding:14px;margin-bottom:8px;
+}
+.law-num{font-family:‘Orbitron’,monospace;font-size:10px;color:var(–purple);letter-spacing:2px;margin-bottom:4px;}
+.law-title{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;color:var(–white);margin-bottom:6px;}
+.law-desc{font-size:13px;color:rgba(232,232,255,0.6);line-height:1.5;}
+
+.affirmation-text{
+font-family:‘Rajdhani’,sans-serif;font-size:18px;font-weight:600;
+color:var(–white);line-height:1.5;text-align:center;
+padding:20px;
+background:linear-gradient(135deg,rgba(112,0,255,0.08),rgba(68,136,255,0.08));
+border:1px solid rgba(112,0,255,0.2);border-radius:10px;
+margin-bottom:12px;
+}
+
+.journal-section{margin-bottom:16px;}
+.journal-prompt{
+font-size:12px;color:rgba(232,232,255,0.5);font-style:italic;
+margin-bottom:8px;padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;
+border-left:2px solid var(–purple);line-height:1.5;
+}
+.journal-history{margin-top:8px;}
+.journal-entry{
+padding:10px;background:rgba(0,0,0,0.2);border-radius:6px;margin-bottom:6px;
+border-left:2px solid rgba(112,0,255,0.3);
+}
+.journal-entry-date{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:rgba(232,232,255,0.3);margin-bottom:4px;}
+.journal-entry-text{font-size:12px;color:rgba(232,232,255,0.7);line-height:1.4;}
+
+.revenue-card{
+background:linear-gradient(135deg,rgba(0,255,136,0.05),rgba(0,0,0,0));
+border:1px solid rgba(0,255,136,0.15);border-radius:10px;padding:14px;
+margin-bottom:12px;
+}
+.revenue-big{
+font-family:‘Orbitron’,monospace;font-size:32px;font-weight:900;
+color:var(–green);margin:4px 0;
+}
+.split-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+.split-box{
+padding:8px;border-radius:6px;text-align:center;
+background:rgba(0,0,0,0.3);border:1px solid var(–border);
+}
+.split-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:rgba(232,232,255,0.4);letter-spacing:1px;}
+.split-val{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;color:var(–green);}
+
+.income-log-item{
+display:flex;justify-content:space-between;align-items:center;
+padding:8px 10px;border-radius:6px;margin-bottom:4px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);
+}
+.income-source{font-size:12px;color:rgba(232,232,255,0.7);}
+.income-amount{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–green);font-weight:700;}
+.income-date{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:rgba(232,232,255,0.3);}
+
+.invoice-output{
+background:rgba(0,0,0,0.5);border:1px solid var(–border);
+border-radius:8px;padding:16px;font-family:‘Share Tech Mono’,monospace;font-size:11px;
+line-height:2;color:rgba(232,232,255,0.8);margin-top:10px;
+}
+
+.caption-output{
+background:rgba(0,0,0,0.3);border:1px solid var(–border);
+border-radius:8px;padding:14px;margin-bottom:8px;
+}
+.caption-platform{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–blue);letter-spacing:2px;margin-bottom:8px;}
+.caption-text{font-size:13px;color:var(–white);line-height:1.6;margin-bottom:8px;white-space:pre-wrap;}
+.caption-meta{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:rgba(232,232,255,0.4);}
+.caption-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+
+.pipeline-item{
+padding:10px 12px;border-radius:8px;margin-bottom:6px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);
+position:relative;
+}
+.pipeline-name{font-size:14px;color:var(–white);font-weight:600;}
+.pipeline-meta{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-top:3px;}
+.pipeline-status{
+display:inline-block;padding:2px 8px;border-radius:10px;
+font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:1px;margin-top:4px;
+}
+.status-cold{background:rgba(100,100,100,0.2);color:#888;border:1px solid #444;}
+.status-warm{background:rgba(255,204,68,0.15);color:var(–gold);border:1px solid rgba(255,204,68,0.3);}
+.status-interested{background:rgba(0,255,136,0.1);color:var(–green);border:1px solid rgba(0,255,136,0.3);}
+.status-signed{background:rgba(112,0,255,0.15);color:var(–purple);border:1px solid var(–purple);}
+
+.schedule-day{margin-bottom:12px;}
+.schedule-day-title{font-family:‘Orbitron’,monospace;font-size:10px;color:var(–blue);letter-spacing:2px;margin-bottom:6px;}
+.schedule-item{
+padding:8px 10px;border-radius:6px;margin-bottom:4px;
+background:rgba(0,0,0,0.2);border-left:2px solid var(–purple);
+display:flex;justify-content:space-between;align-items:center;
+}
+.schedule-time{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:rgba(232,232,255,0.4);}
+.schedule-desc{font-size:12px;color:var(–white);}
+
+/* LEVEL UP MODAL */
+#levelup-modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.9);z-index:9000;
+display:none;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;
+}
+#levelup-modal.show{display:flex;animation:screenShake 0.5s ease;}
+@keyframes screenShake{
+0%,100%{transform:translate(0,0);}
+10%{transform:translate(-4px,4px);}
+20%{transform:translate(4px,-4px);}
+30%{transform:translate(-4px,-4px);}
+40%{transform:translate(4px,4px);}
+50%{transform:translate(-2px,2px);}
+60%{transform:translate(2px,-2px);}
+}
+.levelup-title{
+font-family:‘Orbitron’,monospace;font-size:48px;font-weight:900;
+background:linear-gradient(135deg,var(–purple),var(–blue),var(–white));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+animation:levelGlow 1s infinite alternate;
+}
+@keyframes levelGlow{
+from{filter:drop-shadow(0 0 20px rgba(112,0,255,0.8));}
+to{filter:drop-shadow(0 0 40px rgba(68,136,255,0.8));}
+}
+.levelup-num{font-family:‘Orbitron’,monospace;font-size:80px;font-weight:900;color:var(–white);line-height:1;}
+.levelup-rank{font-family:‘Orbitron’,monospace;font-size:18px;color:var(–gold);letter-spacing:4px;margin:8px 0;}
+.levelup-msg{font-size:16px;color:rgba(232,232,255,0.8);margin:12px 24px;line-height:1.6;}
+
+/* ERROR BAR */
+#error-bar{
+position:fixed;bottom:0;left:0;right:0;
+background:var(–red);color:#fff;padding:8px 12px;
+font-family:‘Share Tech Mono’,monospace;font-size:10px;
+z-index:99999;display:none;
+}
+
+/* BOYS PROMPT */
+.boys-prompt{
+background:linear-gradient(135deg,rgba(112,0,255,0.1),rgba(68,136,255,0.08));
+border:1px solid rgba(112,0,255,0.3);border-radius:10px;
+padding:16px;margin-bottom:16px;text-align:center;
+position:relative;overflow:hidden;
+}
+.boys-prompt::after{
+content:’’;position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+background:radial-gradient(ellipse,rgba(112,0,255,0.05) 0%,transparent 60%);
+animation:bgPulse 4s infinite alternate;pointer-events:none;
+}
+@keyframes bgPulse{from{transform:scale(1);}to{transform:scale(1.1);}}
+.boys-prompt-text{
+font-family:‘Rajdhani’,sans-serif;font-size:16px;font-weight:600;
+color:var(–white);line-height:1.5;position:relative;z-index:1;
+}
+.boys-names{
+font-family:‘Orbitron’,monospace;font-size:10px;color:var(–gold);
+letter-spacing:3px;margin-top:8px;position:relative;z-index:1;
+}
+
+.creator-dot{
+width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;
+}
+.dot-green{background:var(–green);box-shadow:0 0 6px var(–green);}
+.dot-red{background:var(–red);box-shadow:0 0 6px var(–red);}
+
+.bond-banner{
+background:linear-gradient(135deg,rgba(255,40,120,0.08),rgba(112,0,255,0.08));
+border:1px solid rgba(255,40,120,0.2);border-radius:10px;
+padding:14px;margin-bottom:12px;text-align:center;
+}
+.bond-title{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;color:var(–white);}
+.bond-sub{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–pink);letter-spacing:2px;margin-top:4px;}
+
+.domain-assess{margin-bottom:8px;}
+.domain-label{font-size:13px;color:rgba(232,232,255,0.7);margin-bottom:6px;}
+.domain-btns{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;}
+.domain-btns::-webkit-scrollbar{display:none;}
+.domain-rate-btn{
+min-width:32px;padding:5px;border-radius:4px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:rgba(232,232,255,0.4);
+cursor:pointer;font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;
+transition:all 0.2s;text-align:center;flex-shrink:0;
+}
+.domain-rate-btn.selected{background:var(–purple);border-color:var(–purple);color:var(–white);}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.stat-card{
+padding:12px;background:rgba(0,0,0,0.3);border:1px solid var(–border);border-radius:8px;
+text-align:center;
+}
+.stat-card-label{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:rgba(232,232,255,0.4);letter-spacing:1px;margin-bottom:4px;}
+.stat-card-val{font-family:‘Orbitron’,monospace;font-size:20px;font-weight:700;color:var(–white);}
+.stat-card-sub{font-size:11px;color:rgba(232,232,255,0.5);margin-top:2px;}
+
+.tag{
+display:inline-block;padding:2px 8px;border-radius:10px;
+font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:1px;
+background:rgba(112,0,255,0.15);color:var(–purple);border:1px solid rgba(112,0,255,0.3);
+margin-right:4px;
+}
+.tag-signed{background:rgba(0,255,136,0.1);color:var(–green);border-color:rgba(0,255,136,0.3);}
+.tag-pending{background:rgba(255,204,68,0.1);color:var(–gold);border-color:rgba(255,204,68,0.3);}
+
+.note-item{
+padding:8px 10px;border-radius:6px;margin-bottom:4px;
+background:rgba(0,0,0,0.2);
+border-left:2px solid var(–border);
+font-size:12px;color:rgba(232,232,255,0.7);
+}
+.note-win{border-left-color:var(–green);}
+.note-focus{border-left-color:var(–gold);}
+.note-action{border-left-color:var(–blue);}
+
+.toggle-switch{display:flex;border:1px solid var(–border);border-radius:6px;overflow:hidden;margin-bottom:8px;}
+.toggle-opt{
+flex:1;padding:6px;text-align:center;cursor:pointer;
+font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:1px;
+color:rgba(232,232,255,0.4);transition:all 0.2s;
+}
+.toggle-opt.active{background:rgba(112,0,255,0.2);color:var(–purple);}
+
+.form-row{margin-bottom:10px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+
+.boys-letter{
+background:rgba(255,204,68,0.03);border:1px solid rgba(255,204,68,0.1);
+border-radius:8px;padding:12px;margin-top:8px;
+font-size:13px;color:rgba(232,232,255,0.7);line-height:1.6;
+}
+.boys-letter-date{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–gold);margin-bottom:6px;}
+
+.ivy-goal{
+font-family:‘Orbitron’,monospace;font-size:13px;color:rgba(232,232,255,0.5);
+}
+.ivy-saved{font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;color:var(–green);}
+
+.dad-fund{
+font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;color:var(–gold);
+}
+
+.revenue-milestone{
+padding:10px 12px;border-radius:8px;margin-bottom:6px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);
+transition:all 0.2s;
+}
+.revenue-milestone.reached{border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.04);}
+.rm-label{font-size:13px;color:var(–white);}
+.revenue-milestone.reached .rm-label{color:rgba(232,232,255,0.5);}
+.rm-bar-wrap{height:4px;background:rgba(0,0,0,0.4);border-radius:2px;margin-top:6px;overflow:hidden;}
+.rm-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(–purple),var(–green));}
+
+@media (max-width: 400px) {
+.hc-title{font-size:16px;}
+.hc-level{font-size:24px;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOADER -->
+
+<div id="loader">
+  <canvas class="loader-particles" id="particle-canvas"></canvas>
+  <div class="gate-container">
+    <div class="gate-ring"></div>
+    <div class="gate-ring"></div>
+    <div class="gate-ring"></div>
+    <div class="gate-ring"></div>
+    <div class="gate-orbit"><div class="gate-dot"></div></div>
+    <div class="gate-core"></div>
+  </div>
+  <div class="loader-text">
+    <div class="loader-system" id="loader-system">SYSTEM ONLINE</div>
+    <div class="loader-title">SOVEREIGN</div>
+    <div class="loader-hunter">HUNTER: KING TATE</div>
+  </div>
+  <div class="loader-notice">
+    <div class="loader-notice-label">◈ SYSTEM NOTICE</div>
+    <div class="loader-notice-text">A new daily quest has arrived. The gate is open. Amour and Sire are watching.</div>
+  </div>
+  <div class="loader-quote" id="loader-quote"></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ERROR BAR -->
+
+<div id="error-bar"></div>
+
+<!-- LEVEL UP MODAL -->
+
+<div id="levelup-modal">
+  <div class="levelup-title">LEVEL UP</div>
+  <div class="levelup-num" id="lu-num">7</div>
+  <div class="levelup-rank" id="lu-rank">A-RANK</div>
+  <div class="levelup-msg" id="lu-msg">The gate opens wider. Keep climbing.</div>
+  <button class="btn btn-primary" onclick="closeLevelUp()">ACCEPT</button>
+</div>
+
+<!-- APP -->
+
+<div id="app">
+
+  <!-- HUNTER CARD -->
+
+  <div id="hunter-card">
+    <div class="hc-top">
+      <div class="hc-left">
+        <div class="hc-name">KING TATE</div>
+        <div class="hc-class">◈ SOVEREIGN HUNTER · BUILDER · FATHER</div>
+      </div>
+      <div class="hc-right">
+        <div class="hc-level-label">LEVEL</div>
+        <div class="hc-level" id="hc-level">6</div>
+        <div id="hc-rank" class="rank-badge rank-A">A-RANK</div>
+      </div>
+    </div>
+    <div class="hc-stats" id="hc-stats"></div>
+    <div class="hc-xp-bar-wrap"><div class="hc-xp-bar" id="hc-xp-bar"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(232,232,255,0.3);" id="hc-xp-label">0 / 200 XP</span>
+    </div>
+    <div class="hc-chips" id="hc-chips"></div>
+    <div class="hc-scores" id="hc-scores"></div>
+  </div>
+
+  <!-- TAB BAR -->
+
+  <div id="tab-bar"></div>
+
+  <!-- CONTENT -->
+
+  <div id="content"></div>
+
+  <!-- BOTTOM NAV -->
+
+  <div id="bottom-nav"></div>
+
+</div>
+
+<script>
+window.onerror = function(msg, src, line) {
+  var bar = document.getElementById('error-bar');
+  if (bar) {
+    bar.style.display = 'block';
+    bar.textContent = 'ERR: ' + msg + ' (line ' + line + ')';
+  }
+  return false;
+};
+
+var TABS = [
+  {id:'briefing',label:'BRIEFING',icon:'📋'},
+  {id:'hunt',label:'THE HUNT',icon:'🎯'},
+  {id:'empire',label:'EMPIRE',icon:'👑'},
+  {id:'body',label:'BODY',icon:'⚡'},
+  {id:'mind',label:'MIND',icon:'🧠'},
+  {id:'legacy',label:'LEGACY',icon:'🏛'},
+  {id:'bond',label:'BOND',icon:'🤝'},
+  {id:'vault',label:'VAULT',icon:'💰'},
+  {id:'code',label:'THE CODE',icon:'⚖'},
+  {id:'journal',label:'JOURNAL',icon:'📓'},
+  {id:'sovereign',label:'SOVEREIGN',icon:'♾'}
+];
+
+var BOYS_PROMPTS = [
+  "Amour will ask you one day: what did you do when it was hard? What will you tell him?",
+  "Sire is watching you right now. What is he seeing?",
+  "The version of you Amour and Sire will brag about — what does he do today?",
+  "Everything you build is going to them. Does today reflect that?",
+  "They can't speak for themselves yet. You speak for them through your actions.",
+  "One day they'll be men. What are you teaching them right now?",
+  "You said your sons come first. Law II. Is that true today?"
+];
+
+var DAILY_QUOTES = [
+  "Arise. The shadow monarch does not sleep in.",
+  "Amour and Sire are watching. Build worthy of their eyes.",
+  "Law X: Show up especially when it's hard.",
+  "$2,000 is where you start. Not where you stay.",
+  "The impossible is what people called it before you did it.",
+  "Your father's retirement is funded by your consistency today.",
+  "Hailey is showing up. So are you. Keep going."
+];
+
+var AFFIRMATIONS = [
+  "I am King Tate. I build empires for Amour and Sire and nothing will stop me.",
+  "I am the system. Discipline is my superpower and I use it every single day.",
+  "Every dollar I earn moves Amour and Sire closer to the life they deserve.",
+  "I show up especially when it's hard. That is the only separator.",
+  "Amour and Sire will never wonder if their father tried. He showed up every day.",
+  "I am generational, not just personal. The Tate name means something.",
+  "The impossible is temporary. My will is permanent. I do not quit.",
+  "I protect my peace. Drama is a luxury I cannot afford. I remove it.",
+  "I am cash flow first. I build first. I execute first. I am sovereign.",
+  "My father's retirement is being funded by my discipline today.",
+  "I am A-Rank and climbing. The Shadow Monarch is not a question of if — only when.",
+  "Hailey is showing up. So am I. We are building something worth having."
+];
+
+var JOURNAL_PROMPTS = [
+  "What would the Shadow Monarch version of you do today that you're avoiding?",
+  "If Amour and Sire could see every decision you made this week what would they think?",
+  "What is the one thing you keep postponing that would change everything?",
+  "Where is the shadow winning right now? Name it specifically.",
+  "Describe the day you move into Ivy Green. Every detail. Make it real.",
+  "What would retiring your father look like? First thing you do?",
+  "What is the version of you in 3 years telling today's you?",
+  "Law II says your sons come first. How did that show up in your actions today?",
+  "What are you tolerating right now that you should not be?",
+  "You are INTJ. You see the system. What is broken in yours right now and how do you fix it?",
+  "What does financial freedom feel like on a Tuesday morning for you? Describe it.",
+  "If you could send Amour and Sire a letter from this exact moment what would it say?"
+];
+
+var THE_LAWS = [
+  {num:"LAW I",title:"Zero Excuses",desc:"You either did it or you didn't. The reason doesn't matter to the result. Own every outcome."},
+  {num:"LAW II",title:"Sons First",desc:"Amour and Sire come before everything. Every major decision runs through this filter first."},
+  {num:"LAW III",title:"Phone Down During Work",desc:"Deep work is sacred. The phone stays away during execution windows. Distraction is the enemy of empire."},
+  {num:"LAW IV",title:"Respond with Control",desc:"Emotion is information. Reaction is chaos. You are INTJ — process first, respond second, always."},
+  {num:"LAW V",title:"Build Every Day",desc:"Something must be built every single day. A post. A system. A conversation. A skill. Non-negotiable."},
+  {num:"LAW VI",title:"Protect Your Peace",desc:"Drama is a tax you cannot afford. Remove what drains. Guard your frequency at all costs."},
+  {num:"LAW VII",title:"Money Moves in Systems",desc:"60/30/10. Track everything. Allocate before you spend. The system builds wealth, not willpower."},
+  {num:"LAW VIII",title:"Water Before Phone",desc:"The first input of the day shapes everything after it. Hydrate. Breathe. Intend. Then engage."},
+  {num:"LAW IX",title:"Never Stop Recruiting",desc:"The pipeline is always open. One creator today could be $3K/month in 90 days."},
+  {num:"LAW X",title:"Show Up When It's Hard",desc:"Anyone can execute when it's easy. The separator is the man who shows up especially when it's hard."}
+];
+
+var PROJECT_DIRECT = [
+  "Payment before content. Always.",
+  "No free content. Ever.",
+  "Qualify fast — 3 seconds per lead.",
+  "Always leave a door open.",
+  "Upsell every buyer.",
+  "Track every client.",
+  "Direct only — no platform cut.",
+  "Post before you pitch.",
+  "Three posts daily minimum.",
+  "Sunday is content and strategy day."
+];
+
+var RANK_LEVELS = [
+  {min:1,max:4,label:"E-RANK",cls:"rank-E"},
+  {min:5,max:9,label:"D-RANK",cls:"rank-D"},
+  {min:10,max:14,label:"C-RANK",cls:"rank-C"},
+  {min:15,max:19,label:"B-RANK",cls:"rank-B"},
+  {min:20,max:29,label:"A-RANK",cls:"rank-A"},
+  {min:30,max:49,label:"S-RANK",cls:"rank-S"},
+  {min:50,max:74,label:"NATIONAL LEVEL",cls:"rank-NL"},
+  {min:75,max:999,label:"SHADOW MONARCH",cls:"rank-SM"}
+];
+
+var LEVEL_UP_MSGS = [
+  "The gate opens wider. Another rank rises.",
+  "The shadow grows stronger. Amour and Sire watching.",
+  "Power accumulates. The empire climbs.",
+  "You are becoming the man your sons will brag about.",
+  "Sovereign pace. Nothing stops this.",
+  "The impossible is getting closer. Keep going.",
+  "Father. Builder. Hunter. Ascending."
+];
+
+var HUNT_QUESTS = [
+  {id:'hq1',group:'Revenue Ops',name:'Post for India on X or IG before 1PM',xp:15,cat:'hunt'},
+  {id:'hq2',group:'Revenue Ops',name:'Post for Jada on X or IG before 1PM',xp:15,cat:'hunt'},
+  {id:'hq3',group:'Revenue Ops',name:'Check analytics both accounts 10 min',xp:10,cat:'hunt'},
+  {id:'hq4',group:'Revenue Ops',name:'1 hour locked-in operator work',xp:20,cat:'hunt'},
+  {id:'hq5',group:'Outreach Machine',name:'10 DMs before noon',xp:10,cat:'hunt'},
+  {id:'hq6',group:'Outreach Machine',name:'10 DMs noon-5PM',xp:10,cat:'hunt'},
+  {id:'hq7',group:'Outreach Machine',name:'10 DMs after 7PM',xp:10,cat:'hunt'},
+  {id:'hq8',group:'Outreach Machine',name:'Follow up every warm lead from last 48 hours',xp:15,cat:'hunt'},
+  {id:'hq9',group:'Growth Engine',name:'Caption or content strategy session 20 min',xp:12,cat:'hunt'},
+  {id:'hq10',group:'Growth Engine',name:'Study 1 successful creator today',xp:10,cat:'hunt'},
+  {id:'hq11',group:'Growth Engine',name:'Log all income in VAULT',xp:8,cat:'hunt'},
+  {id:'hq12',group:'Growth Engine',name:'Update lead status',xp:8,cat:'hunt'},
+  {id:'hq13',group:'Operator Standards',name:'Phone away during deep work — Law III',xp:15,cat:'hunt'},
+  {id:'hq14',group:'Operator Standards',name:'Plan tomorrow top 3 tonight',xp:10,cat:'hunt'},
+  {id:'hq15',group:'Operator Standards',name:'Reply to all business DMs within 2 hours',xp:12,cat:'hunt'},
+  {id:'hq16',group:'Operator Standards',name:'No excuses — if scheduled it happened',xp:15,cat:'hunt'}
+];
+
+var BODY_QUESTS = [
+  {id:'bq1',group:'Training',name:'Physical training any form',xp:20,cat:'body'},
+  {id:'bq2',group:'Training',name:'Stretch or mobility 10 min',xp:10,cat:'body'},
+  {id:'bq3',group:'Training',name:'Walk outside 20 min',xp:10,cat:'body'},
+  {id:'bq4',group:'Training',name:'Zero junk food today',xp:15,cat:'body'},
+  {id:'bq5',group:'Fuel & Recovery',name:'3 real meals',xp:10,cat:'body'},
+  {id:'bq6',group:'Fuel & Recovery',name:'8+ glasses of water',xp:10,cat:'body'},
+  {id:'bq7',group:'Fuel & Recovery',name:'In bed by midnight',xp:10,cat:'body'},
+  {id:'bq8',group:'Fuel & Recovery',name:'No alcohol',xp:10,cat:'body'},
+  {id:'bq9',group:'Daily Ritual',name:'Water before phone — Law VIII',xp:10,cat:'body'},
+  {id:'bq10',group:'Daily Ritual',name:'Shower',xp:5,cat:'body'},
+  {id:'bq11',group:'Daily Ritual',name:'Groomed — look like who you\'re becoming',xp:8,cat:'body'},
+  {id:'bq12',group:'Daily Ritual',name:'Intentional outfit',xp:5,cat:'body'}
+];
+
+var MIND_QUESTS = [
+  {id:'mq1',group:'Clarity System',name:'5 min morning intention no phone first',xp:12,cat:'mind'},
+  {id:'mq2',group:'Clarity System',name:'Zero doom-scrolling before noon',xp:15,cat:'mind'},
+  {id:'mq3',group:'Clarity System',name:'1 hour deep focus timer running',xp:15,cat:'mind'},
+  {id:'mq4',group:'Clarity System',name:'Journal entry completed',xp:10,cat:'mind'},
+  {id:'mq5',group:'Knowledge',name:'Read or listen 20 min',xp:12,cat:'mind'},
+  {id:'mq6',group:'Knowledge',name:'Learned 1 business or money thing',xp:12,cat:'mind'},
+  {id:'mq7',group:'Knowledge',name:'Studied 1 high performer',xp:10,cat:'mind'},
+  {id:'mq8',group:'Mental Protection',name:'Zero victim mindset',xp:15,cat:'mind'},
+  {id:'mq9',group:'Mental Protection',name:'Responded to stress with control not reaction — Law IV',xp:15,cat:'mind'},
+  {id:'mq10',group:'Mental Protection',name:'Protected my energy removed what drains me',xp:12,cat:'mind'},
+  {id:'mq11',group:'Evening Ritual',name:'Named 3 genuine gratitudes',xp:8,cat:'mind'},
+  {id:'mq12',group:'Evening Ritual',name:'Reviewed what I actually accomplished',xp:10,cat:'mind'},
+  {id:'mq13',group:'Evening Ritual',name:'Phone down 30 min before sleep',xp:8,cat:'mind'}
+];
+
+var LEGACY_QUESTS = [
+  {id:'lq1',group:'Fatherhood Daily',name:'Present 1-on-1 with Amour 15+ min phone away',xp:20,cat:'legacy'},
+  {id:'lq2',group:'Fatherhood Daily',name:'Present 1-on-1 with Sire 15+ min',xp:20,cat:'legacy'},
+  {id:'lq3',group:'Fatherhood Daily',name:'Read or told a story to the boys',xp:12,cat:'legacy'},
+  {id:'lq4',group:'Fatherhood Daily',name:'Spoke with intention and positivity to my sons',xp:15,cat:'legacy'},
+  {id:'lq5',group:'Fatherhood Daily',name:'Zero raised voice around my children',xp:15,cat:'legacy'},
+  {id:'lq6',group:'Home Base',name:'Boys bathed and clean',xp:10,cat:'legacy'},
+  {id:'lq7',group:'Home Base',name:'Boys fed proper meals',xp:10,cat:'legacy'},
+  {id:'lq8',group:'Home Base',name:'Living space organized',xp:8,cat:'legacy'},
+  {id:'lq9',group:'Home Base',name:'Boys bedtime routine completed',xp:12,cat:'legacy'},
+  {id:'lq10',group:'Generational Wealth',name:'Added to Ivy Green fund any amount',xp:20,cat:'legacy'},
+  {id:'lq11',group:'Generational Wealth',name:'Made a decision Amour and Sire will be proud of',xp:15,cat:'legacy'},
+  {id:'lq12',group:'Generational Wealth',name:'One concrete action toward freedom',xp:15,cat:'legacy'},
+  {id:'lq13',group:'Legal Protection',name:'NJ Legal Services custody filing for Amour and Sire',xp:60,cat:'legacy',critical:true}
+];
+
+var BOND_QUESTS = [
+  {id:'bonq1',group:'Daily Connection',name:'Morning check-in with Hailey — 2 min present',xp:10,cat:'bond'},
+  {id:'bonq2',group:'Daily Connection',name:'One unprompted genuine moment today',xp:12,cat:'bond'},
+  {id:'bonq3',group:'Daily Connection',name:'No grievances in front of Amour and Sire — ever',xp:15,cat:'bond'},
+  {id:'bonq4',group:'Daily Connection',name:'Evening check-in — one win one need',xp:10,cat:'bond'},
+  {id:'bonq5',group:'Daily Connection',name:'No unresolved tension at bedtime',xp:12,cat:'bond'},
+  {id:'bonq6',group:'Partnership Code',name:'If escalating — paused before reacting — Law IV',xp:15,cat:'bond'},
+  {id:'bonq7',group:'Partnership Code',name:'1 hour phone-free together',xp:12,cat:'bond'},
+  {id:'bonq8',group:'Partnership Code',name:'Let her speak fully without interrupting',xp:12,cat:'bond'},
+  {id:'bonq9',group:'Partnership Code',name:'Zero arguments in front of the boys',xp:15,cat:'bond'},
+  {id:'bonq10',group:'Building Together',name:'Talked about the future calm and aligned',xp:15,cat:'bond'},
+  {id:'bonq11',group:'Building Together',name:'Acknowledged something she did right today',xp:10,cat:'bond'},
+  {id:'bonq12',group:'Building Together',name:'Did something intentional together no matter how small',xp:12,cat:'bond'}
+];
+
+var CODE_QUESTS = [
+  {id:'cq1',group:'Daily Code Check',name:'I made zero excuses today — Law I',xp:10,cat:'mind'},
+  {id:'cq2',group:'Daily Code Check',name:'I showed up fully for Amour and Sire — Law II',xp:10,cat:'legacy'},
+  {id:'cq3',group:'Daily Code Check',name:'I controlled my emotions under pressure — Law IV',xp:10,cat:'mind'},
+  {id:'cq4',group:'Daily Code Check',name:'I acted like the man I am becoming',xp:10,cat:'mind'},
+  {id:'cq5',group:'Daily Code Check',name:'I protected my peace and removed drama — Law VI',xp:10,cat:'mind'},
+  {id:'cq6',group:'Daily Code Check',name:'I built something today no matter how small — Law X',xp:10,cat:'hunt'}
+];
+
+var FREEDOM_MILESTONES = [
+  {id:'fm1',label:'Move into Ivy Green Hackensack NJ',xp:50},
+  {id:'fm2',label:'File Veldt LLC njportal.com $125',xp:50},
+  {id:'fm3',label:'Open Veldt business bank account',xp:50},
+  {id:'fm4',label:'NJ Legal Services custody filing completed',xp:50},
+  {id:'fm5',label:'Third creator signed',xp:50},
+  {id:'fm6',label:'First $10K month',xp:50},
+  {id:'fm7',label:'Clear personal debt',xp:50},
+  {id:'fm8',label:'First international trip with Amour and Sire',xp:50},
+  {id:'fm9',label:'Dad retirement fund started',xp:50},
+  {id:'fm10',label:'$100K saved or invested',xp:50}
+];
+
+var REVENUE_MILESTONES = [
+  {id:'rm1',label:'First $1K month',target:1000},
+  {id:'rm2',label:'Ivy Green deposit saved $4K',target:4000},
+  {id:'rm3',label:'First $5K month',target:5000},
+  {id:'rm4',label:'First $10K month',target:10000},
+  {id:'rm5',label:'First $15K month — Freedom begins',target:15000},
+  {id:'rm6',label:'First $20K month',target:20000},
+  {id:'rm7',label:'Retire Dad $100K',target:100000},
+  {id:'rm8',label:'$200K+ year — The Vision realized',target:200000}
+];
+
+var ALL_QUESTS = [].concat(HUNT_QUESTS, BODY_QUESTS, MIND_QUESTS, LEGACY_QUESTS, BOND_QUESTS, CODE_QUESTS);
+
+// STATE
+var DEFAULT_STATE = {
+  completed:{},
+  completedDate:{},
+  bonusXP:95,
+  bonusTodayXP:0,
+  streak:2,
+  lastActiveDate:'',
+  lastQuestCount:0,
+  dmCount:0,
+  hijackCount:0,
+  hijackIndia:0,
+  hijackJada:0,
+  energy:0,
+  p1:'',p2:'',p3:'',
+  dailyRating:0,
+  weeklyRatings:{},
+  revenue:{india:2000,jada:0},
+  contractIndia:true,
+  contractJada:true,
+  lastPostIndia:'',
+  lastPostJada:'',
+  incomeLog:[],
+  totalRevenue:2000,
+  ivyGreen:0,
+  dadFund:0,
+  pipeline:[
+    {name:'India @indianiorxo',platform:'X',status:'signed',notes:'61.7K followers, $2K/month'},
+    {name:'Jada (Destiny)',platform:'OF/X',status:'signed',notes:'50/50 ops partner'},
+    {name:'Angel @itsAngeldior',platform:'X',status:'warm',notes:'1.6K followers, SFW, recruits talent'}
+  ],
+  scheduleItems:[],
+  milestones:{},
+  freedomMilestones:{},
+  journalMain:'',
+  journalGratitude:'',
+  journalWins:'',
+  journalShadow:'',
+  journalHistory:[],
+  sovereignResponse:'',
+  boysLetters:[],
+  performanceNotes:{india:[],jada:[]},
+  journalPromptIdx:0,
+  sovereignPromptIdx:0,
+  affirmationSet:0
+};
+
+var S = {};
+var _debounceTimers = {};
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem('sovereign_v3');
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      S = {};
+      var keys = Object.keys(DEFAULT_STATE);
+      for (var i=0;i<keys.length;i++) {
+        var k = keys[i];
+        S[k] = (parsed[k] !== undefined) ? parsed[k] : DEFAULT_STATE[k];
+      }
+    } else {
+      S = {};
+      var keys2 = Object.keys(DEFAULT_STATE);
+      for (var j=0;j<keys2.length;j++) {
+        S[keys2[j]] = DEFAULT_STATE[keys2[j]];
+      }
+    }
+  } catch(e) {
+    console.warn('loadState failed', e);
+    S = {};
+    var keys3 = Object.keys(DEFAULT_STATE);
+    for (var k3=0;k3<keys3.length;k3++) {
+      S[keys3[k3]] = DEFAULT_STATE[keys3[k3]];
+    }
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('sovereign_v3', JSON.stringify(S));
+  } catch(e) {
+    console.warn('saveState failed', e);
+  }
+}
+
+function getToday() {
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+
+function getDayOfWeek() {
+  return new Date().getDay();
+}
+
+function checkDailyReset() {
+  try {
+    var today = getToday();
+    var now = new Date();
+    var resetHour = 2;
+    if (S.lastActiveDate !== today) {
+      var prev = S.lastActiveDate;
+      if (prev) {
+        var doneCount = Object.keys((S.completed||{})).length;
+        if (doneCount >= 5) {
+          var prevDate = new Date(prev);
+          var todayDate = new Date(today);
+          var diff = (todayDate - prevDate) / 86400000;
+          if (diff <= 1) { S.streak = (S.streak||0) + 1; }
+          else { S.streak = 1; }
+        } else if (doneCount < 5) {
+          S.streak = 0;
+        }
+        S.lastQuestCount = doneCount;
+      }
+      S.completed = {};
+      S.completedDate = {};
+      S.bonusTodayXP = 0;
+      S.dmCount = 0;
+      S.hijackCount = 0;
+      S.hijackIndia = 0;
+      S.hijackJada = 0;
+      S.energy = 0;
+      S.p1 = ''; S.p2 = ''; S.p3 = '';
+      S.dailyRating = 0;
+      S.lastActiveDate = today;
+      saveState();
+    }
+  } catch(e) {
+    console.warn('checkDailyReset failed', e);
+  }
+}
+
+function calcTotalXP() {
+  try {
+    var total = S.bonusXP || 0;
+    var completed = S.completed || {};
+    for (var i=0;i<ALL_QUESTS.length;i++) {
+      var q = ALL_QUESTS[i];
+      if (completed[q.id]) { total += q.xp; }
+    }
+    var fm = S.freedomMilestones || {};
+    var fmKeys = Object.keys(fm);
+    for (var j=0;j<fmKeys.length;j++) {
+      if (fm[fmKeys[j]]) { total += 50; }
+    }
+    total += (S.bonusTodayXP || 0);
+    total += (S.dmCount || 0);
+    if ((S.dmCount||0) >= 50) { total += 50; }
+    return total;
+  } catch(e) {
+    console.warn('calcTotalXP failed', e);
+    return 95;
+  }
+}
+
+function calcTodayXP() {
+  try {
+    var total = S.bonusTodayXP || 0;
+    var today = getToday();
+    var completed = S.completed || {};
+    var completedDate = S.completedDate || {};
+    for (var i=0;i<ALL_QUESTS.length;i++) {
+      var q = ALL_QUESTS[i];
+      if (completed[q.id] && completedDate[q.id] === today) { total += q.xp; }
+    }
+    total += (S.dmCount || 0);
+    return total;
+  } catch(e) { return 0; }
+}
+
+function calcLevel(totalXP) {
+  return Math.floor(totalXP / 200) + 1;
+}
+
+function getRankInfo(level) {
+  for (var i=0;i<RANK_LEVELS.length;i++) {
+    var r = RANK_LEVELS[i];
+    if (level >= r.min && level <= r.max) { return r; }
+  }
+  return RANK_LEVELS[RANK_LEVELS.length-1];
+}
+
+function calcStats() {
+  try {
+    var completed = S.completed || {};
+    var str=0,intel=0,end=0,cha=0;
+    for (var i=0;i<ALL_QUESTS.length;i++) {
+      var q = ALL_QUESTS[i];
+      if (!completed[q.id]) continue;
+      if (q.cat === 'body' || q.cat === 'legacy') str += q.xp;
+      if (q.cat === 'mind') intel += q.xp;
+      if (q.cat === 'body') end += q.xp;
+      if (q.cat === 'hunt' || q.cat === 'bond') cha += q.xp;
+    }
+    return {str:Math.min(99,Math.floor(str/3)),intel:Math.min(99,Math.floor(intel/3)),end:Math.min(99,Math.floor(end/3)),cha:Math.min(99,Math.floor(cha/3))};
+  } catch(e) { return {str:0,intel:0,end:0,cha:0}; }
+}
+
+function calcCatScore(cat) {
+  try {
+    var total=0;
+    var completed = S.completed || {};
+    for (var i=0;i<ALL_QUESTS.length;i++) {
+      var q = ALL_QUESTS[i];
+      if (q.cat === cat && completed[q.id]) total += q.xp;
+    }
+    return total;
+  } catch(e) { return 0; }
+}
+
+function calcMomentum() {
+  try {
+    var completed = S.completed || {};
+    var questsDone = Object.keys(completed).length;
+    var totalQuests = ALL_QUESTS.length;
+    var questRatio = totalQuests > 0 ? (questsDone / totalQuests) * 60 : 0;
+    var dmScore = Math.min(40, ((S.dmCount||0) / 50) * 40);
+    return Math.min(100, Math.round(questRatio + dmScore));
+  } catch(e) { return 0; }
+}
+
+function getMomentumLabel(score) {
+  if (score < 20) return 'COLD';
+  if (score < 40) return 'WARMING';
+  if (score < 70) return 'BUILDING';
+  if (score < 85) return 'HIGH MOMENTUM';
+  return 'SOVEREIGN PACE';
+}
+
+var _prevLevel = 0;
+
+function renderHunterCard() {
+  try {
+    var totalXP = calcTotalXP();
+    var level = calcLevel(totalXP);
+    var rank = getRankInfo(level);
+    var xpInLevel = totalXP - (level-1)*200;
+    var xpPct = Math.min(100, (xpInLevel / 200) * 100);
+    var stats = calcStats();
+    var todayXP = calcTodayXP();
+    var momentum = calcMomentum();
+    var completed = S.completed || {};
+    var questsDone = Object.keys(completed).length;
+
+    document.getElementById('hc-level').textContent = level;
+    var rankEl = document.getElementById('hc-rank');
+    rankEl.textContent = rank.label;
+    rankEl.className = 'rank-badge ' + rank.cls;
+    document.getElementById('hc-xp-bar').style.width = xpPct + '%';
+    document.getElementById('hc-xp-label').textContent = xpInLevel + ' / 200 XP';
+
+    var statsHtml = '';
+    statsHtml += '<div class="stat-box"><div class="stat-label">STR</div><div class="stat-val">' + stats.str + '</div></div>';
+    statsHtml += '<div class="stat-box"><div class="stat-label">INT</div><div class="stat-val" style="color:var(--purple)">' + stats.intel + '</div></div>';
+    statsHtml += '<div class="stat-box"><div class="stat-label">END</div><div class="stat-val" style="color:var(--green)">' + stats.end + '</div></div>';
+    statsHtml += '<div class="stat-box"><div class="stat-label">CHA</div><div class="stat-val" style="color:var(--pink)">' + stats.cha + '</div></div>';
+    document.getElementById('hc-stats').innerHTML = statsHtml;
+
+    var mClass = 'chip-momentum-red';
+    if (momentum >= 70) mClass = 'chip-momentum-green';
+    else if (momentum >= 40) mClass = 'chip-momentum-gold';
+
+    var chipsHtml = '';
+    chipsHtml += '<div class="chip chip-streak">🔥 ' + (S.streak||0) + ' DAY</div>';
+    chipsHtml += '<div class="chip chip-xp">⚡ ' + todayXP + ' XP TODAY</div>';
+    chipsHtml += '<div class="chip chip-done">✓ ' + questsDone + ' DONE</div>';
+    chipsHtml += '<div class="chip ' + mClass + '">' + momentum + '% ' + getMomentumLabel(momentum) + '</div>';
+    document.getElementById('hc-chips').innerHTML = chipsHtml;
+
+    var huntScore = calcCatScore('hunt');
+    var bodyScore = calcCatScore('body');
+    var mindScore = calcCatScore('mind');
+
+    var scoresHtml = '';
+    scoresHtml += '<div class="score-item"><div class="score-label">HUNT</div><div class="score-val" style="color:var(--pink)">' + huntScore + '</div></div>';
+    scoresHtml += '<div class="score-item"><div class="score-label">BODY</div><div class="score-val" style="color:var(--blue)">' + bodyScore + '</div></div>';
+    scoresHtml += '<div class="score-item"><div class="score-label">MIND</div><div class="score-val" style="color:var(--purple)">' + mindScore + '</div></div>';
+    document.getElementById('hc-scores').innerHTML = scoresHtml;
+
+    if (_prevLevel > 0 && level > _prevLevel) {
+      showLevelUp(level, rank);
+    }
+    _prevLevel = level;
+  } catch(e) { console.warn('renderHunterCard failed', e); }
+}
+
+function showLevelUp(level, rank) {
+  try {
+    document.getElementById('lu-num').textContent = level;
+    document.getElementById('lu-rank').textContent = rank.label;
+    var msgIdx = level % LEVEL_UP_MSGS.length;
+    document.getElementById('lu-msg').textContent = LEVEL_UP_MSGS[msgIdx];
+    document.getElementById('levelup-modal').classList.add('show');
+    playSound('levelup');
+  } catch(e) {}
+}
+
+function closeLevelUp() {
+  try { document.getElementById('levelup-modal').classList.remove('show'); } catch(e) {}
+}
+
+// SOUND ENGINE
+var _audioCtx = null;
+function getAudioCtx() {
+  if (!_audioCtx) {
+    try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  return _audioCtx;
+}
+
+function playTone(freq, start, duration, vol) {
+  try {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    vol = vol || 0.15;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0, ctx.currentTime + start);
+    gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + start + 0.01);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + start + duration);
+    osc.start(ctx.currentTime + start);
+    osc.stop(ctx.currentTime + start + duration + 0.01);
+  } catch(e) {}
+}
+
+function playSound(type) {
+  try {
+    if (type === 'complete') {
+      playTone(440, 0, 0.1);
+      playTone(550, 0.12, 0.1);
+      playTone(660, 0.24, 0.15);
+    } else if (type === 'undo') {
+      playTone(440, 0, 0.1);
+      playTone(330, 0.12, 0.15);
+    } else if (type === 'levelup') {
+      playTone(330, 0, 0.15);
+      playTone(440, 0.18, 0.15);
+      playTone(550, 0.36, 0.15);
+      playTone(660, 0.54, 0.25);
+    } else if (type === 'awaken') {
+      playTone(220, 0, 0.2);
+      playTone(330, 0.3, 0.2);
+      playTone(440, 0.6, 0.2);
+      playTone(550, 0.9, 0.3);
+    }
+  } catch(e) {}
+}
+
+function questToggle(id) {
+  if (_debounceTimers[id]) return;
+  _debounceTimers[id] = true;
+  setTimeout(function() { delete _debounceTimers[id]; }, 400);
+
+  try {
+    var completed = S.completed || {};
+    var completedDate = S.completedDate || {};
+    if (completed[id]) {
+      delete completed[id];
+      delete completedDate[id];
+      playSound('undo');
+    } else {
+      completed[id] = true;
+      completedDate[id] = getToday();
+      playSound('complete');
+    }
+    S.completed = completed;
+    S.completedDate = completedDate;
+    saveState();
+    renderHunterCard();
+    renderActiveTab();
+  } catch(e) { console.warn('questToggle failed', e); }
+}
+
+function milestoneToggle(id) {
+  try {
+    var fm = S.freedomMilestones || {};
+    if (fm[id]) {
+      delete fm[id];
+      playSound('undo');
+    } else {
+      fm[id] = true;
+      playSound('complete');
+    }
+    S.freedomMilestones = fm;
+    saveState();
+    renderHunterCard();
+    renderActiveTab();
+  } catch(e) { console.warn('milestoneToggle failed', e); }
+}
+
+function renderQuestGroup(quests) {
+  try {
+    var groups = {};
+    var groupOrder = [];
+    for (var i=0;i<quests.length;i++) {
+      var q = quests[i];
+      var g = q.group || 'General';
+      if (!groups[g]) { groups[g]=[]; groupOrder.push(g); }
+      groups[g].push(q);
+    }
+    var html = '';
+    for (var gi=0;gi<groupOrder.length;gi++) {
+      var gname = groupOrder[gi];
+      var gquests = groups[gname];
+      html += '<div class="quest-group">';
+      html += '<div class="quest-group-title">' + gname.toUpperCase() + '</div>';
+      for (var qi=0;qi<gquests.length;qi++) {
+        var quest = gquests[qi];
+        var done = (S.completed||{})[quest.id];
+        var doneClass = done ? ' done' : '';
+        var critClass = quest.critical ? ' critical' : '';
+        html += '<div class="quest-item' + doneClass + critClass + '" onclick="questToggle(\'' + quest.id + '\')">';
+        html += '<div class="quest-check"><div class="quest-check-inner">✓</div></div>';
+        html += '<div class="quest-text">';
+        html += '<div class="quest-name">' + quest.name + '</div>';
+        html += '<div class="quest-xp">+' + quest.xp + ' XP</div>';
+        if (quest.critical) { html += '<div class="quest-critical-tag">◈ CRITICAL</div>'; }
+        html += '</div></div>';
+      }
+      html += '</div>';
+    }
+    return html;
+  } catch(e) { console.warn('renderQuestGroup failed', e); return ''; }
+}
+
+var _activeTab = 'briefing';
+
+function switchTab(id) {
+  try {
+    _activeTab = id;
+    var tabs = document.querySelectorAll('.tab-btn');
+    for (var i=0;i<tabs.length;i++) {
+      tabs[i].classList.toggle('active', tabs[i].dataset.tab === id);
+    }
+    var bnav = document.querySelectorAll('.bnav-btn');
+    for (var j=0;j<bnav.length;j++) {
+      bnav[j].classList.toggle('active', bnav[j].dataset.tab === id);
+    }
+    renderActiveTab();
+  } catch(e) { console.warn('switchTab failed', e); }
+}
+
+function renderActiveTab() {
+  try {
+    var content = document.getElementById('content');
+    if (!content) return;
+    var renderers = {
+      briefing: renderBriefing,
+      hunt: renderHunt,
+      empire: renderEmpire,
+      body: renderBody,
+      mind: renderMind,
+      legacy: renderLegacy,
+      bond: renderBond,
+      vault: renderVault,
+      code: renderCode,
+      journal: renderJournal,
+      sovereign: renderSovereign
+    };
+    var fn = renderers[_activeTab];
+    if (fn) fn(content);
+  } catch(e) { console.warn('renderActiveTab failed', e); }
+}
+
+// =================== BRIEFING ===================
+function renderBriefing(container) {
+  try {
+    var day = getDayOfWeek();
+    var boysPrompt = BOYS_PROMPTS[day % BOYS_PROMPTS.length];
+    var momentum = calcMomentum();
+    var alert = getAlert(momentum);
+    var mColor = momentum >= 70 ? 'var(--green)' : (momentum >= 40 ? 'var(--gold)' : 'var(--red)');
+    var mLabel = getMomentumLabel(momentum);
+    var completed = S.completed || {};
+    var questsDone = Object.keys(completed).length;
+
+    var indiaPosted = S.lastPostIndia === getToday();
+    var jadaPosted = S.lastPostJada === getToday();
+    var ivyPct = Math.min(100, Math.round(((S.ivyGreen||0) / 4000) * 100));
+    var revGap = Math.max(0, 15000 - (S.totalRevenue||0));
+
+    var html = '';
+    html += '<div class="boys-prompt">';
+    html += '<div class="boys-prompt-text">' + boysPrompt + '</div>';
+    html += '<div class="boys-names">◈ AMOUR & SIRE</div>';
+    html += '</div>';
+
+    html += '<div class="alert-card alert-' + alert.cls + '">';
+    html += '<div class="alert-label" style="color:' + alert.color + '">' + alert.type + '</div>';
+    html += '<div class="alert-text">' + alert.msg + '</div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">MOMENTUM SCORE</div>';
+    html += '<div style="font-family:\'Orbitron\',monospace;font-size:40px;font-weight:900;color:' + mColor + ';text-align:center;margin:8px 0;">' + momentum + '</div>';
+    html += '<div style="text-align:center;font-family:\'Share Tech Mono\',monospace;font-size:10px;color:' + mColor + ';letter-spacing:3px;margin-bottom:10px;">' + mLabel + '</div>';
+    html += '<div class="momentum-bar-wrap"><div class="momentum-bar" style="width:' + momentum + '%;background:' + mColor + ';"></div></div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">GAP ANALYSIS</div>';
+    html += '<div class="grid-2">';
+    html += '<div class="stat-card"><div class="stat-card-label">REVENUE NOW</div><div class="stat-card-val" style="color:var(--green)">$' + (S.totalRevenue||2000).toLocaleString() + '</div><div class="stat-card-sub">Target $15K</div></div>';
+    html += '<div class="stat-card"><div class="stat-card-label">MONTHLY GAP</div><div class="stat-card-val" style="color:var(--red)">$' + revGap.toLocaleString() + '</div><div class="stat-card-sub">to freedom</div></div>';
+    html += '<div class="stat-card"><div class="stat-card-label">IVY GREEN</div><div class="stat-card-val" style="color:var(--gold)">$' + (S.ivyGreen||0).toLocaleString() + '</div><div class="stat-card-sub">of $4,000</div></div>';
+    html += '<div class="stat-card"><div class="stat-card-label">CREATORS</div><div class="stat-card-val">' + ((S.pipeline||[]).filter(function(p){return p.status==='signed';}).length) + '</div><div class="stat-card-sub">of 8-10 goal</div></div>';
+    html += '</div></div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">CREATOR HEALTH</div>';
+    var indiaColor = indiaPosted ? 'dot-green' : 'dot-red';
+    var jadaColor = jadaPosted ? 'dot-green' : 'dot-red';
+    html += '<div style="margin-bottom:10px;">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">';
+    html += '<div><span class="creator-dot ' + indiaColor + '"></span><span style="font-weight:600">India @indianiorxo</span></div>';
+    html += '<span style="font-family:\'Share Tech Mono\',monospace;font-size:10px;color:var(--green)">$' + (S.revenue||{india:2000}).india.toLocaleString() + '/mo</span>';
+    html += '</div>';
+    var indiaGoalPct = Math.min(100, Math.round(((S.revenue||{india:2000}).india / 5000) * 100));
+    html += '<div class="progress-bar-wrap"><div class="progress-bar progress-green" style="width:' + indiaGoalPct + '%"></div></div>';
+    html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-top:2px;">' + indiaGoalPct + '% of $5K goal · ' + ((S.contractIndia) ? '<span style="color:var(--green)">CONTRACT SIGNED</span>' : '<span style="color:var(--gold)">PENDING</span>') + '</div>';
+    html += '</div>';
+    html += '<div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">';
+    html += '<div><span class="creator-dot ' + jadaColor + '"></span><span style="font-weight:600">Jada (Destiny)</span></div>';
+    html += '<span style="font-family:\'Share Tech Mono\',monospace;font-size:10px;color:var(--green)">$' + (S.revenue||{jada:0}).jada.toLocaleString() + '/mo</span>';
+    html += '</div>';
+    var jadaGoalPct = Math.min(100, Math.round(((S.revenue||{jada:0}).jada / 5000) * 100));
+    html += '<div class="progress-bar-wrap"><div class="progress-bar progress-green" style="width:' + jadaGoalPct + '%"></div></div>';
+    html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-top:2px;">' + jadaGoalPct + '% of $5K goal · ' + ((S.contractJada) ? '<span style="color:var(--green)">CONTRACT SIGNED</span>' : '<span style="color:var(--gold)">PENDING</span>') + '</div>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">IVY GREEN FUND</div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">';
+    html += '<div class="ivy-saved">$' + (S.ivyGreen||0).toLocaleString() + '</div>';
+    html += '<div class="ivy-goal">/ $4,000</div>';
+    html += '</div>';
+    html += '<div class="progress-bar-wrap" style="height:12px;"><div class="progress-bar progress-green" style="width:' + ivyPct + '%;"></div></div>';
+    html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-top:4px;">' + ivyPct + '% complete · Hackensack NJ</div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">MORNING CHECK-IN</div>';
+    html += '<div style="margin-bottom:10px;"><label>ENERGY LEVEL</label>';
+    html += '<div class="rate-btns" id="energy-btns">';
+    for (var e=1;e<=10;e++) {
+      var eSel = (S.energy||0) === e ? ' selected' : '';
+      html += '<div class="rate-btn' + eSel + '" onclick="setEnergy(' + e + ')">' + e + '</div>';
+    }
+    html += '</div></div>';
+    html += '<div class="form-row"><label>TOP PRIORITY #1</label><input type="text" value="' + (S.p1||'').replace(/"/g,'&quot;') + '" oninput="S.p1=this.value;saveState()" placeholder="Most important thing today..."></div>';
+    html += '<div class="form-row"><label>TOP PRIORITY #2</label><input type="text" value="' + (S.p2||'').replace(/"/g,'&quot;') + '" oninput="S.p2=this.value;saveState()" placeholder="Second priority..."></div>';
+    html += '<div class="form-row"><label>TOP PRIORITY #3</label><input type="text" value="' + (S.p3||'').replace(/"/g,'&quot;') + '" oninput="S.p3=this.value;saveState()" placeholder="Third priority..."></div>';
+    html += '<button class="btn btn-primary" style="width:100%" onclick="lockInDay()">◈ LOCK IN THE DAY +25 XP</button>';
+    html += '</div>';
+
+    container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+  } catch(e) { console.warn('renderBriefing failed', e); container.innerHTML = '<div class="tab-panel active"><p>Error loading briefing</p></div>'; }
+}
+
+function getAlert(momentum) {
+  try {
+    var completed = S.completed||{};
+    var custodyDone = completed['lq13'];
+    if (!custodyDone) {
+      return {cls:'critical',type:'CRITICAL',color:'var(--red)',msg:'Custody filing for Amour and Sire not yet completed. NJ Legal Services. This is non-negotiable.'};
+    }
+    var indiaPosted = S.lastPostIndia === getToday();
+    var jadaPosted = S.lastPostJada === getToday();
+    var now = new Date();
+    var hour = now.getHours();
+    if (!indiaPosted && !jadaPosted && hour >= 10) {
+      return {cls:'critical',type:'CRITICAL',color:'var(--red)',msg:'Neither India nor Jada has posted today. Content drives revenue. Post before revenue dies.'};
+    }
+    if ((S.dmCount||0) < 20 && hour >= 14) {
+      return {cls:'warning',type:'WARNING',color:'var(--gold)',msg:'DMs under 20 by 2PM. Pipeline slows when outreach stops. Open the DMs.'};
+    }
+    var incomeLog = S.incomeLog||[];
+    if (incomeLog.length > 0) {
+      var lastEntry = incomeLog[incomeLog.length-1];
+      var lastDate = new Date(lastEntry.date);
+      var today = new Date();
+      var daysSince = Math.floor((today - lastDate) / 86400000);
+      if (daysSince >= 3) {
+        return {cls:'warning',type:'WARNING',color:'var(--gold)',msg:'Income not logged in ' + daysSince + ' days. Track everything. Money you don\'t track, you lose.'};
+      }
+    }
+    if (momentum >= 70) {
+      return {cls:'good',type:'SOVEREIGN PACE',color:'var(--green)',msg:'Momentum at ' + momentum + '%. ' + Object.keys(completed).length + ' quests done. DMs at ' + (S.dmCount||0) + '. You are executing. Keep the pace.'};
+    }
+    var p1 = S.p1||'';
+    if (!p1 && hour < 10) {
+      return {cls:'info',type:'INFO',color:'var(--purple)',msg:'Morning priorities not set. Set your top 3 in the Morning Check-In before 10AM.'};
+    }
+    return {cls:'info',type:'SYSTEM',color:'var(--purple)',msg:'Momentum: ' + momentum + '% · Quests: ' + Object.keys(completed).length + ' · DMs: ' + (S.dmCount||0) + '. The gate is open. What are you doing?'};
+  } catch(e) { return {cls:'info',type:'SYSTEM',color:'var(--purple)',msg:'System loading. The gate is open.'}; }
+}
+
+function setEnergy(val) {
+  try { S.energy = val; saveState(); renderActiveTab(); } catch(e) {}
+}
+
+function lockInDay() {
+  try {
+    S.bonusTodayXP = (S.bonusTodayXP||0) + 25;
+    S.bonusXP = (S.bonusXP||0) + 25;
+    saveState();
+    renderHunterCard();
+    renderActiveTab();
+    playSound('complete');
+    alert('DAY LOCKED IN. +25 XP. Execute the priorities.');
+  } catch(e) {}
+}
+
+// =================== HUNT ===================
+var _huntCreator = 'india';
+var _huntDMResponse = '';
+
+function renderHunt(container) {
+  try {
+    var dmPct = Math.min(100, Math.round(((S.dmCount||0)/50)*100));
+    var indiaHijack = S.hijackIndia||0;
+    var jadaHijack = S.hijackJada||0;
+
+    var html = '';
+    html += '<div class="card">';
+    html += '<div class="section-title">DM COUNTER</div>';
+    html += '<div class="counter-display" id="dm-display">' + (S.dmCount||0) + '</div>';
+    html += '<div style="text-align:center;font-family:\'Share Tech Mono\',monospace;font-size:10px;color:rgba(232,232,255,0.4);margin-bottom:8px;">' + dmPct + '% of 50/day goal</div>';
+    html += '<div class="progress-bar-wrap" style="height:10px;"><div class="progress-bar progress-pink" style="width:' + dmPct + '%;"></div></div>';
+    html += '<div class="counter-btns">';
+    html += '<div class="counter-btn" onclick="addDM(1)">+1</div>';
+    html += '<div class="counter-btn" onclick="addDM(5)">+5</div>';
+    html += '<div class="counter-btn" onclick="addDM(10)">+10</div>';
+    html += '</div>';
+    html += '<div style="text-align:center;"><div class="counter-reset" onclick="resetDM()">RESET TODAY</div></div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">POST HIJACKING</div>';
+    html += '<div class="creator-toggle">';
+    html += '<div class="creator-btn' + (_huntCreator==='india'?' active':'') + '" onclick="setHuntCreator(\'india\')">INDIA</div>';
+    html += '<div class="creator-btn' + (_huntCreator==='jada'?' active':'') + '" onclick="setHuntCreator(\'jada\')">JADA</div>';
+    html += '</div>';
+    var curHijack = _huntCreator === 'india' ? indiaHijack : jadaHijack;
+    var hijackPct = Math.min(100, Math.round((curHijack/10)*100));
+    html += '<div style="font-family:\'Orbitron\',monospace;font-size:36px;font-weight:900;color:var(--blue);text-align:center;margin:8px 0;">' + curHijack + '<span style="font-size:16px;color:rgba(232,232,255,0.3)">/10</span></div>';
+    html += '<div class="progress-bar-wrap"><div class="progress-bar progress-purple" style="width:' + hijackPct + '%;"></div></div>';
+    html += '<div class="counter-btns">';
+    html += '<div class="counter-btn" style="background:rgba(68,136,255,0.1);border-color:rgba(68,136,255,0.3);color:var(--blue);" onclick="addHijack(1)">+1</div>';
+    html += '<div class="counter-btn" style="background:rgba(68,136,255,0.1);border-color:rgba(68,136,255,0.3);color:var(--blue);" onclick="addHijack(5)">+5</div>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<div class="section-title">DM RESPONSE ENGINE</div>';
+    html += '<div class="creator-toggle">';
+    html += '<div class="creator-btn' + (_huntCreator==='india'?' active':'') + '" onclick="setHuntCreator(\'india\')">INDIA</div>';
+    html += '<div class="creator-btn' + (_huntCreator==='jada'?' active':'') + '" onclick="setHuntCreator(\'jada\')">JADA</div>';
+    html += '</div>';
+    html += '<div class="form-row"><label>FAN NAME (OPTIONAL)</label><input type="text" id="dm-fan-name" placeholder="Their name..."></div>';
+    html += '<div class="form-row"><label>PASTE THEIR MESSAGE</label><textarea id="dm-input" rows="4" placeholder="Paste exactly what they said..."></textarea></div>';
+
+```
+html += '<button class="btn btn-pink" style="width:100%;margin-bottom:12px;" onclick="analyzeDM()">⚡ ANALYZE</button>';
+html += '<div id="dm-response-output">' + _huntDMResponse + '</div>';
+html += '</div>';
+
+html += renderQuestGroup(HUNT_QUESTS);
+
+html += '<div class="card">';
+html += '<div class="section-title">CREATOR RECRUITMENT PIPELINE</div>';
+var pipeline = S.pipeline||[];
+var signedCount = pipeline.filter(function(p){return p.status==='signed';}).length;
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:10px;color:rgba(232,232,255,0.4);margin-bottom:10px;">' + signedCount + ' SIGNED · GOAL: 8-10 CREATORS</div>';
+html += '<div class="progress-bar-wrap"><div class="progress-bar progress-purple" style="width:' + Math.min(100,Math.round((signedCount/9)*100)) + '%;"></div></div>';
+html += '<div style="margin-top:10px;" id="pipeline-list">';
+for (var pi=0;pi<pipeline.length;pi++) {
+  var p = pipeline[pi];
+  var sCls = 'status-' + p.status;
+  html += '<div class="pipeline-item">';
+  html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
+  html += '<div><div class="pipeline-name">' + p.name + '</div>';
+  html += '<div class="pipeline-meta">' + p.platform + ' · ' + (p.notes||'') + '</div></div>';
+  html += '<button onclick="removePipeline(' + pi + ')" style="background:rgba(255,51,68,0.1);border:1px solid rgba(255,51,68,0.2);color:var(--red);border-radius:4px;padding:2px 8px;font-size:10px;cursor:pointer;">✕</button>';
+  html += '</div>';
+  html += '<div style="margin-top:6px;">';
+  html += '<span class="pipeline-status ' + sCls + '">' + p.status.toUpperCase() + '</span>';
+  html += '</div>';
+  html += '</div>';
+}
+html += '</div>';
+html += '<div style="margin-top:12px;">';
+html += '<div class="form-row-2"><div><label>NAME</label><input type="text" id="pl-name" placeholder="Creator name..."></div><div><label>PLATFORM</label><input type="text" id="pl-platform" placeholder="X, IG, OF..."></div></div>';
+html += '<div class="form-row-2"><div><label>STATUS</label><select id="pl-status"><option value="cold">Cold</option><option value="warm">Warm</option><option value="interested">Interested</option><option value="signed">Signed</option></select></div><div><label>NOTES</label><input type="text" id="pl-notes" placeholder="Notes..."></div></div>';
+html += '<button class="btn btn-ghost" style="width:100%;font-size:10px;" onclick="addPipeline()">+ ADD CREATOR</button>';
+html += '</div>';
+html += '</div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderHunt failed’, e); }
+}
+
+function addDM(n) {
+try {
+S.dmCount = (S.dmCount||0) + n;
+saveState();
+var el = document.getElementById(‘dm-display’);
+if (el) el.textContent = S.dmCount;
+renderHunterCard();
+} catch(e) {}
+}
+
+function resetDM() {
+try { S.dmCount = 0; saveState(); renderActiveTab(); } catch(e) {}
+}
+
+function setHuntCreator(c) {
+_huntCreator = c;
+renderActiveTab();
+}
+
+function addHijack(n) {
+try {
+if (_huntCreator === ‘india’) {
+S.hijackIndia = (S.hijackIndia||0) + n;
+S.hijackCount = (S.hijackCount||0) + n;
+} else {
+S.hijackJada = (S.hijackJada||0) + n;
+S.hijackCount = (S.hijackCount||0) + n;
+}
+saveState();
+renderActiveTab();
+} catch(e) {}
+}
+
+function detectIntent(msg) {
+try {
+var m = msg.toLowerCase();
+if (m.length < 20 && (m.indexOf(‘hey’)!==-1||m.indexOf(‘hi’)!==-1||m.indexOf(‘hello’)!==-1||m.indexOf(‘followed’)!==-1||m.indexOf(‘new here’)!==-1)) return ‘new_follower’;
+if (m.indexOf(‘ft’)!==-1||m.indexOf(‘facetime’)!==-1||m.indexOf(‘video call’)!==-1||m.indexOf(‘hop on’)!==-1) return ‘facetime’;
+if (m.indexOf(‘price’)!==-1||m.indexOf(‘how much’)!==-1||m.indexOf(‘menu’)!==-1||m.indexOf(‘what you got’)!==-1||m.indexOf(‘options’)!==-1) return ‘menu’;
+if (m.indexOf(‘show me more’)!==-1||m.indexOf(‘send more’)!==-1||m.indexOf(‘want more’)!==-1) return ‘wants_more’;
+if (m.indexOf(‘custom’)!==-1||m.indexOf(‘my name’)!==-1||m.indexOf(‘just for me’)!==-1||m.indexOf(‘personalized’)!==-1) return ‘custom’;
+if (m.indexOf(‘yes’)!==-1||m.indexOf(‘bet’)!==-1||m.indexOf(“i’m down”)!==-1||m.indexOf(‘sounds good’)!==-1||m.indexOf(‘okay’)!==-1) return ‘ready’;
+if (m.indexOf(‘broke’)!==-1||m.indexOf(‘no money’)!==-1||m.indexOf(“can’t afford”)!==-1||m.indexOf(‘payday’)!==-1||m.indexOf(‘next week’)!==-1) return ‘no_money’;
+if (m.indexOf(‘free’)!==-1||m.indexOf(‘preview’)!==-1||m.indexOf(‘sample’)!==-1||m.indexOf(‘show me first’)!==-1||m.indexOf(‘is this real’)!==-1) return ‘wants_free’;
+if (m.length < 5||m===’…’||m===’?’||m.indexOf(‘you there’)!==-1||m.indexOf(‘still there’)!==-1) return ‘ghosted’;
+if (m.indexOf(‘deposit’)!==-1||m.indexOf(‘trust’)!==-1||m.indexOf(‘scam’)!==-1||m.indexOf(‘legit’)!==-1||m.indexOf(‘how do i know’)!==-1) return ‘hesitation’;
+if (m.indexOf(‘naked’)!==-1||m.indexOf(‘want you’)!==-1||m.indexOf(‘so fine’)!==-1||m.indexOf(‘need you’)!==-1) return ‘explicit’;
+return ‘general’;
+} catch(e) { return ‘general’; }
+}
+
+function getDMResponses(intent, creator, fanName) {
+var name = fanName ? fanName : ‘babe’;
+var responses = {};
+if (creator === ‘india’) {
+responses = {
+new_follower: [‘Hey ’ + name + ’ 👀 I saw you follow — you already know what it is. Link in bio, or just ask me directly what you want to see 😈’,‘Welcome to my page ’ + name + ’ 🔥 I keep the real stuff locked for my people. Tell me what you're looking for and I'll point you right.’,‘Hey ’ + name + ’ — I don't leave followers hanging. What brought you here? Because I can work with that 😏’],
+facetime: [‘I don't do FaceTime ’ + name + ’ but I do something way better — personalized content, just for you, when you want it 🎬 That's actually worth your time. Want the details?’,‘FaceTime isn't on the menu ’ + name + ’ but a custom video where I say your name and do exactly what you ask? That's available. $40 gets you locked in 😏’,‘Not doing calls ’ + name + ’ but I can do you one better — private content, your requests, your schedule. Way better than FaceTime. You interested?’],
+menu: [‘Here's what I work with ’ + name + ’ 📋 Photos $20 · Videos $40 · Bundle $75 · Full Vault access $150 · VIP monthly $500. CashApp or Apple Pay only. Which fits you?’,‘My pricing is simple ’ + name + ’ — $20 photos, $40 videos, $75 for both, $150 vault, $500 VIP. No subscriptions you forget about. One payment, you own it. What are you looking for?’,’$20 gets you the photos. $40 gets you video. $75 gets both. $150 unlocks the full vault. $500 makes you VIP ’ + name + ‘. What level are you on?’],
+wants_more: [’More of what ’ + name + ‘? 👀 Because I have levels to this. Tell me what you're looking for and I'll send you exactly that — once we handle the payment 😏’,’You want more, I want to give you more ’ + name + ‘. The vault has everything. $150 and it's yours. Or tell me what specifically and we can do custom.’,‘More is available ’ + name + ’ — I have a whole vault. $150 opens all of it. Or $40 for a specific video you want. What are we doing?’],
+custom: [‘Custom is my favorite ’ + name + ’ 😈 You tell me exactly what you want — I make it, your name in it if you want, specific to you. $40 gets it done. CashApp or Apple Pay?’,’I do customs and they're worth every dollar ’ + name + ‘. Give me the request, I'll tell you if I can do it, we handle payment, you get exactly what you asked for. What did you have in mind?’,‘Custom content is $40 ’ + name + ’ and I actually deliver. Tell me what you want. Once you send payment I start working on it same day.’],
+ready: [‘Let's go then ’ + name + ’ 🔥 CashApp or Apple Pay — which one do you use? I'll send you my tag and we get started right now.’,‘Perfect ’ + name + ’ — which do you prefer, CashApp or Apple Pay? I'll give you my info and the moment payment clears you're in.’,’That's what I like to hear ’ + name + ‘. CashApp is $KingVeldt, Apple Pay same. Send the amount and I'll take care of you.’],
+no_money: [‘I hear you ’ + name + ’ — the $20 photo option is literally a meal out. Start there. One payment, you own it, no monthly nonsense. CashApp or Apple Pay?’,‘No pressure ’ + name + ’ but $20 isn't nothing. When payday hits, I'll still be here. And the price goes up when demand does 😏’,‘When you're ready ’ + name + ’ — the door stays open. $20 photos, $40 videos. No pressure. Just don't wait too long, prices don't stay here.’],
+wants_free: [‘I don't do free ’ + name + ’ — not because I'm stingy, because what I make is actually worth paying for. $20 photos, $40 videos. Worth every dollar.’,’Free previews aren't a thing ’ + name + ‘. What you see on the public page is the sample. Everything else is for people who are actually serious. $20 gets you started.’,’I'm real ’ + name + ‘. 61.7K followers real. The content is quality. If you need to verify — check the page. Ready to pay, I'm ready to deliver.’],
+ghosted: [‘Still here ’ + name + ’ — just waiting on you 😏 What did you want to see?’,’You good ’ + name + ‘? Just checking — I had something for you but didn't want to assume.’,‘Hey ’ + name + ’ — you went quiet. The offer still stands. What are you looking for?’],
+hesitation: [‘That's fair ’ + name + ’ — I'm @indianiorxo, 61.7K on X, been doing this. Real page, real content, real delivery. CashApp or Apple Pay, your call. Once it clears you get access immediately.’,‘Totally get it ’ + name + ’ — check my page first. 61K+ followers, consistent content, real account. I don't take money and disappear. Pay, get content, done.’,’I'm verified by my followers ’ + name + ‘. If you're still hesitant after checking the page, no pressure. But I deliver same day, every time.’],
+explicit: [‘You already know what you want ’ + name + ’ 😈 Custom video, your request. $40. CashApp or Apple Pay and I make it happen.’,‘I see you ’ + name + ’ — that energy gets directed straight to my vault. $150 and you get everything. Or $40 for custom. Which one?’,’That interest? Let's do something with it ’ + name + ‘. Custom content $40, vault $150. Tell me what you actually want and I deliver.’],
+general: [‘Hey ’ + name + ’ — what are you looking for? I keep the real content locked but I'll point you exactly where you need to go.’,‘Tell me what you want ’ + name + ’ and I'll tell you if I have it. My page has levels — the good stuff is behind payment but worth every dollar.’,’What brought you here ’ + name + ‘? Because I have content for every type. Just tell me what you're looking for 😏’]
+};
+} else {
+responses = {
+new_follower: [‘Hey ’ + name + ’ 🔥 Welcome. I keep the real stuff locked but I like when people ask directly. What are you here for?’,‘Hey ’ + name + ’ — I saw you. You know what's on the page. Tell me what you're actually looking for and I'll take care of you.’,‘Welcome ’ + name + ‘. I don't leave new followers hanging. What can I do for you?’],
+facetime: [‘I don't do FaceTime ’ + name + ’ — I do custom video, just for you, whatever you want to see. That's actually better. $40. You in?’,‘Calls aren't my thing ’ + name + ’ but custom videos are. $40 gets you something personal. Better than FaceTime honestly.’,‘Not on FaceTime ’ + name + ’ but I can do you a personalized video that you actually own. $40. Worth it?’],
+menu: [’$20 photos · $40 videos · $75 bundle · $150 full vault · $500 VIP monthly ’ + name + ‘. CashApp or Apple Pay. Which one works?’,‘Simple pricing ’ + name + ’ — $20, $40, $75, $150, or $500 VIP. No games. What are you looking for?’,’Photos $20, videos $40, both for $75, vault $150, VIP $500 ’ + name + ‘. What level are you on?’],
+wants_more: [’More is in the vault ’ + name + ‘. $150 unlocks everything I have. Or tell me what specifically — $40 custom. Which?’,’Everything you want is locked ’ + name + ‘. Vault is $150 — that's full access. Or custom for $40. What do you want to see?’,’I got more ’ + name + ‘. $150 vault or $40 custom. You tell me what you want.’],
+custom: [‘I do custom ’ + name + ’ 😏 $40, tell me exactly what you want, payment first, I deliver same day. CashApp or Apple Pay?’,‘Custom content is $40 ’ + name + ‘. Give me the request, I'll tell you yes or no, we go from there. What did you have in mind?’,’$40 for custom ’ + name + ‘. Your request, your name, delivered to you. What do you want?’],
+ready: [’Perfect ’ + name + ‘. CashApp or Apple Pay — which one? I'll drop my info right now.’,‘Let's go ’ + name + ’ — CashApp is $KingVeldt, Apple Pay same. Send it and I take care of you immediately.’,‘That's the move ’ + name + ‘. CashApp or Apple Pay? I'll give you my tag and we start right now.’],
+no_money: [’$20 ’ + name + ‘. That's less than going out. Photos, yours to keep, no monthly. When you're ready.’,’Payday comes, I'm here ’ + name + ‘. $20 photos. Price might change but the quality won't.’,’Start with $20 when you can ’ + name + ‘. No pressure but the door stays open.’],
+wants_free: [’No free content ’ + name + ‘. $20 is the entry. What you see on my page is the taste.’,’I don't do free samples ’ + name + ‘. The page is the preview. $20 photos gets you in for real.’,’Free isn't on the menu ’ + name + ‘. $20 photos, real content, yours immediately.’],
+ghosted: [‘Still here ’ + name + ’ 😏 What did you want?’,’You good ’ + name + ‘? Just making sure you got what you needed.’,‘Hey ’ + name + ’ — offer still stands. What are you looking for?’],
+hesitation: [’Check my page first ’ + name + ‘. Real account, real content. Pay, get content same day. That's it.’,’I deliver ’ + name + ‘. Check the page, see the consistency, then decide. No pressure.’,’No scam here ’ + name + ‘. Real creator, real content, real delivery. Check and come back.’],
+explicit: [‘I see exactly what you want ’ + name + ’ 😈 Custom $40. Tell me the request, CashApp or Apple Pay, done.’,’That energy is welcome ’ + name + ‘. Custom video $40, vault $150. Pick one.’,’Let's work with that ’ + name + ‘. $40 custom, your request. What do you want?’],
+general: [’What are you looking for ’ + name + ‘? I'll point you right.’,‘Tell me what you want ’ + name + ’ and I'll tell you if I have it. Real content, real pricing.’,‘Hey ’ + name + ’ — what brought you here? I have options for every type.’]
+};
+}
+return (responses[intent]||responses[‘general’]);
+}
+
+function analyzeDM() {
+try {
+var input = document.getElementById(‘dm-input’);
+var fanNameEl = document.getElementById(‘dm-fan-name’);
+if (!input) return;
+var msg = input.value.trim();
+if (!msg) { alert(‘Paste a message first.’); return; }
+var fanName = (fanNameEl||{}).value || ‘’;
+var intent = detectIntent(msg);
+var responses = getDMResponses(intent, _huntCreator, fanName);
+var intentLabels = {
+new_follower:‘NEW FOLLOWER / OPENER’,
+facetime:‘FACETIME / VIDEO CALL’,
+menu:‘MENU / PRICING’,
+wants_more:‘WANTS MORE CONTENT’,
+custom:‘CUSTOM CONTENT REQUEST’,
+ready:‘READY / INTERESTED’,
+no_money:‘NO MONEY / BROKE’,
+wants_free:‘WANTS FREE CONTENT’,
+ghosted:‘GHOSTED / COLD’,
+hesitation:‘DEPOSIT HESITATION’,
+explicit:‘EXPLICIT / DIRECT’,
+general:‘GENERAL INQUIRY’
+};
+var label = intentLabels[intent]||‘GENERAL INQUIRY’;
+var html = ‘<div class="response-intent">◈ DETECTED: ’ + label + ‘</div>’;
+for (var ri=0;ri<responses.length;ri++) {
+var resp = responses[ri];
+var encodedResp = resp.replace(/’/g, “\’”);
+html += ‘<div class="response-card">’;
+html += ‘<div class="response-text">’ + resp + ‘</div>’;
+html += ‘<div style="display:flex;gap:8px;">’;
+html += ‘<button class="copy-btn" onclick="copyText(\'' + encodedResp + '\')">COPY</button>’;
+html += ‘</div>’;
+html += ‘</div>’;
+}
+_huntDMResponse = html;
+var outputEl = document.getElementById(‘dm-response-output’);
+if (outputEl) outputEl.innerHTML = html;
+} catch(e) { console.warn(‘analyzeDM failed’, e); }
+}
+
+function copyText(text) {
+try {
+navigator.clipboard.writeText(text).then(function(){
+alert(‘Copied!’);
+}).catch(function(){
+var ta = document.createElement(‘textarea’);
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand(‘copy’);
+document.body.removeChild(ta);
+alert(‘Copied!’);
+});
+} catch(e) {}
+}
+
+function addPipeline() {
+try {
+var nameEl = document.getElementById(‘pl-name’);
+var platEl = document.getElementById(‘pl-platform’);
+var statEl = document.getElementById(‘pl-status’);
+var notesEl = document.getElementById(‘pl-notes’);
+if (!nameEl || !nameEl.value.trim()) { alert(‘Enter a name.’); return; }
+var pipeline = S.pipeline || [];
+pipeline.push({name:nameEl.value.trim(),platform:(platEl||{}).value||’’,status:(statEl||{}).value||‘cold’,notes:(notesEl||{}).value||’’});
+S.pipeline = pipeline;
+saveState();
+renderActiveTab();
+} catch(e) {}
+}
+
+function removePipeline(idx) {
+try {
+var pipeline = S.pipeline||[];
+pipeline.splice(idx,1);
+S.pipeline = pipeline;
+saveState();
+renderActiveTab();
+} catch(e) {}
+}
+
+// =================== EMPIRE ===================
+var _empireCreator = ‘india’;
+var _captionOutput = ‘’;
+
+function renderEmpire(container) {
+try {
+var rev = S.revenue || {india:2000,jada:0};
+var totalRevCombined = rev.india + rev.jada;
+var veldtCut = Math.round(totalRevCombined * 0.35);
+var signedCount = (S.pipeline||[]).filter(function(p){return p.status===‘signed’;}).length;
+var cCreator = _empireCreator;
+var cRev = cCreator===‘india’ ? rev.india : rev.jada;
+var cGoalPct = Math.min(100, Math.round((cRev/5000)*100));
+var cContract = cCreator===‘india’ ? S.contractIndia : S.contractJada;
+var cNotes = (S.performanceNotes||{})[cCreator] || [];
+
+```
+var html = '';
+html += '<div class="card">';
+html += '<div class="section-title">VELDT MANAGEMENT</div>';
+html += '<div class="grid-2">';
+html += '<div class="stat-card"><div class="stat-card-label">CREATORS SIGNED</div><div class="stat-card-val">' + signedCount + '</div><div class="stat-card-sub">of 8-10 goal</div></div>';
+html += '<div class="stat-card"><div class="stat-card-label">COMBINED REVENUE</div><div class="stat-card-val" style="color:var(--green)">$' + totalRevCombined.toLocaleString() + '</div><div class="stat-card-sub">/month</div></div>';
+html += '<div class="stat-card"><div class="stat-card-label">VELDT 35% CUT</div><div class="stat-card-val" style="color:var(--gold)">$' + veldtCut.toLocaleString() + '</div><div class="stat-card-sub">/month</div></div>';
+html += '<div class="stat-card"><div class="stat-card-label">TO $15K GOAL</div><div class="stat-card-val" style="color:var(--red)">$' + Math.max(0,15000-totalRevCombined).toLocaleString() + '</div><div class="stat-card-sub">gap remaining</div></div>';
+html += '</div></div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">CREATOR PANEL</div>';
+html += '<div class="creator-toggle">';
+html += '<div class="creator-btn' + (cCreator==='india'?' active':'') + '" onclick="setEmpireCreator(\'india\')">INDIA</div>';
+html += '<div class="creator-btn' + (cCreator==='jada'?' active':'') + '" onclick="setEmpireCreator(\'jada\')">JADA</div>';
+html += '</div>';
+html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">';
+html += '<div style="font-family:\'Orbitron\',monospace;font-size:22px;font-weight:700;color:var(--green)">$' + cRev.toLocaleString() + '</div>';
+html += '<span class="tag ' + (cContract?'tag-signed':'tag-pending') + '" onclick="toggleContract(\'' + cCreator + '\')" style="cursor:pointer;">' + (cContract?'SIGNED':'PENDING') + '</span>';
+html += '</div>';
+html += '<div class="progress-bar-wrap"><div class="progress-bar progress-green" style="width:' + cGoalPct + '%;"></div></div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-bottom:12px;">' + cGoalPct + '% of $5,000 goal</div>';
+html += '<div class="form-row"><label>UPDATE REVENUE</label>';
+html += '<div style="display:flex;gap:8px;">';
+html += '<input type="number" id="empire-rev-input" placeholder="New monthly amount..." style="flex:1;">';
+html += '<button class="btn btn-green btn-sm" onclick="updateCreatorRev()">UPDATE</button>';
+html += '</div></div>';
+html += '<div style="margin-bottom:10px;">';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-bottom:6px;letter-spacing:2px;">LAST POST DATE</div>';
+html += '<div style="display:flex;gap:8px;">';
+html += '<input type="date" id="empire-post-date" style="flex:1;">';
+html += '<button class="btn btn-ghost btn-sm" onclick="updateLastPost()">SAVE</button>';
+html += '</div></div>';
+html += '<label>ADD PERFORMANCE NOTE</label>';
+html += '<div style="display:flex;gap:8px;margin-bottom:4px;">';
+html += '<select id="note-type" style="width:100px;flex-shrink:0;"><option value="win">WIN</option><option value="focus">FOCUS</option><option value="action">ACTION</option></select>';
+html += '<input type="text" id="note-text" placeholder="Note..." style="flex:1;">';
+html += '<button class="btn btn-purple btn-sm" style="background:rgba(112,0,255,0.1);border:1px solid var(--purple);color:var(--purple);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:10px;white-space:nowrap;" onclick="addNote()">ADD</button>';
+html += '</div>';
+html += '<div id="notes-list">';
+var last5 = cNotes.slice(-5).reverse();
+for (var ni=0;ni<last5.length;ni++) {
+  var n = last5[ni];
+  html += '<div class="note-item note-' + n.type + '">' + n.text + '</div>';
+}
+html += '</div>';
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">CAPTION ENGINE</div>';
+html += '<div class="creator-toggle">';
+html += '<div class="creator-btn' + (cCreator==='india'?' active':'') + '" onclick="setEmpireCreator(\'india\')">INDIA</div>';
+html += '<div class="creator-btn' + (cCreator==='jada'?' active':'') + '" onclick="setEmpireCreator(\'jada\')">JADA</div>';
+html += '</div>';
+html += '<div class="form-row"><label>CONTENT DESCRIPTION</label><textarea id="cap-desc" rows="3" placeholder="Describe the content..."></textarea></div>';
+html += '<div class="form-row-2">';
+html += '<div><label>CONTENT TYPE</label><select id="cap-type"><option value="Teaser">Teaser</option><option value="PPV">PPV</option><option value="SubDrive">Sub Drive</option><option value="Vault">Vault</option><option value="VIP">VIP</option><option value="Lifestyle">Lifestyle</option><option value="Reactivation">Reactivation</option></select></div>';
+html += '<div><label>VIBE</label><select id="cap-vibe"><option value="Flirty">Flirty</option><option value="Confident">Confident</option><option value="Mysterious">Mysterious</option><option value="Bold">Bold</option><option value="Warm">Warm</option></select></div>';
+html += '</div>';
+html += '<label>PLATFORMS</label>';
+html += '<div style="display:flex;gap:8px;margin-bottom:12px;">';
+html += '<label style="display:flex;align-items:center;gap:4px;font-family:\'Share Tech Mono\';font-size:10px;letter-spacing:normal;"><input type="checkbox" id="cap-x" checked> X</label>';
+html += '<label style="display:flex;align-items:center;gap:4px;font-family:\'Share Tech Mono\';font-size:10px;letter-spacing:normal;"><input type="checkbox" id="cap-ig" checked> IG</label>';
+html += '<label style="display:flex;align-items:center;gap:4px;font-family:\'Share Tech Mono\';font-size:10px;letter-spacing:normal;"><input type="checkbox" id="cap-of"> OF</label>';
+html += '</div>';
+html += '<button class="btn btn-primary" style="width:100%;margin-bottom:12px;" onclick="generateCaption()">◈ GENERATE CAPTIONS</button>';
+html += '<div id="cap-output">' + _captionOutput + '</div>';
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">CONTENT SCHEDULE</div>';
+html += '<div style="margin-bottom:12px;">';
+html += '<div class="form-row-2"><div><label>DAY</label><select id="sch-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div><label>TIME</label><input type="time" id="sch-time"></div></div>';
+html += '<div class="form-row-2"><div><label>CREATOR</label><select id="sch-creator"><option value="india">India</option><option value="jada">Jada</option></select></div><div><label>PLATFORM</label><select id="sch-platform"><option>X</option><option>IG</option><option>OF</option></select></div></div>';
+html += '<div class="form-row"><label>DESCRIPTION</label><input type="text" id="sch-desc" placeholder="What to post..."></div>';
+html += '<button class="btn btn-ghost" style="width:100%;font-size:10px;" onclick="addScheduleItem()">+ ADD TO SCHEDULE</button>';
+html += '</div>';
+var schedItems = S.scheduleItems || [];
+var byDay = {};
+for (var si=0;si<schedItems.length;si++) {
+  var item = schedItems[si];
+  if (!byDay[item.day]) byDay[item.day] = [];
+  byDay[item.day].push(item);
+}
+var days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+for (var di=0;di<days.length;di++) {
+  var day2 = days[di];
+  if (!byDay[day2]||byDay[day2].length===0) continue;
+  html += '<div class="schedule-day"><div class="schedule-day-title">' + day2.toUpperCase() + '</div>';
+  var dayItems = byDay[day2];
+  for (var dii=0;dii<dayItems.length;dii++) {
+    var it = dayItems[dii];
+    html += '<div class="schedule-item">';
+    html += '<div><div class="schedule-time">' + (it.time||'') + ' · ' + (it.platform||'') + ' · ' + (it.creator||'').toUpperCase() + '</div><div class="schedule-desc">' + (it.desc||'') + '</div></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+}
+html += '</div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderEmpire failed’, e); }
+}
+
+function setEmpireCreator(c) { _empireCreator = c; renderActiveTab(); }
+
+function toggleContract(creator) {
+try {
+if (creator===‘india’) S.contractIndia = !S.contractIndia;
+else S.contractJada = !S.contractJada;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function updateCreatorRev() {
+try {
+var el = document.getElementById(‘empire-rev-input’);
+if (!el||!el.value) return;
+var val = parseFloat(el.value);
+if (isNaN(val)) return;
+var rev = S.revenue || {india:2000,jada:0};
+rev[_empireCreator] = val;
+S.revenue = rev;
+S.totalRevenue = (rev.india||0) + (rev.jada||0);
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function updateLastPost() {
+try {
+var el = document.getElementById(‘empire-post-date’);
+if (!el||!el.value) return;
+if (_empireCreator===‘india’) S.lastPostIndia = el.value;
+else S.lastPostJada = el.value;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function addNote() {
+try {
+var typeEl = document.getElementById(‘note-type’);
+var textEl = document.getElementById(‘note-text’);
+if (!textEl||!textEl.value.trim()) return;
+var notes = S.performanceNotes || {india:[],jada:[]};
+if (!notes[_empireCreator]) notes[_empireCreator] = [];
+notes[_empireCreator].push({type:(typeEl||{}).value||‘win’,text:textEl.value.trim()});
+S.performanceNotes = notes;
+textEl.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function addScheduleItem() {
+try {
+var dayEl = document.getElementById(‘sch-day’);
+var timeEl = document.getElementById(‘sch-time’);
+var creatorEl = document.getElementById(‘sch-creator’);
+var platEl2 = document.getElementById(‘sch-platform’);
+var descEl = document.getElementById(‘sch-desc’);
+if (!descEl||!descEl.value.trim()) { alert(‘Add a description.’); return; }
+var items = S.scheduleItems || [];
+items.push({day:(dayEl||{}).value||‘Monday’,time:(timeEl||{}).value||’’,creator:(creatorEl||{}).value||‘india’,platform:(platEl2||{}).value||‘X’,desc:descEl.value.trim()});
+S.scheduleItems = items;
+descEl.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function generateCaption() {
+try {
+var descEl = document.getElementById(‘cap-desc’);
+var typeEl = document.getElementById(‘cap-type’);
+var vibeEl = document.getElementById(‘cap-vibe’);
+var xEl = document.getElementById(‘cap-x’);
+var igEl = document.getElementById(‘cap-ig’);
+var ofEl = document.getElementById(‘cap-of’);
+var desc = (descEl||{}).value||’’;
+var type = (typeEl||{}).value||‘Teaser’;
+var vibe = (vibeEl||{}).value||‘Flirty’;
+var doX = (xEl||{}).checked;
+var doIG = (igEl||{}).checked;
+var doOF = (ofEl||{}).checked;
+var creator = _empireCreator;
+
+```
+var captions = getCaptions(creator, type, vibe, desc);
+var html = '';
+if (doX && captions.x) {
+  var encX = captions.x.replace(/'/g,"\\'");
+  html += '<div class="caption-output"><div class="caption-platform">X / TWITTER</div>';
+  html += '<div class="caption-text">' + captions.x + '</div>';
+  html += '<div class="caption-meta">' + captions.x.length + '/280 chars</div>';
+  html += '<div class="caption-actions"><button class="copy-btn" onclick="copyText(\'' + encX + '\')">COPY CAPTION</button></div></div>';
+}
+if (doIG && captions.ig) {
+  var encIG = captions.ig.replace(/'/g,"\\'");
+  html += '<div class="caption-output"><div class="caption-platform">INSTAGRAM</div>';
+  html += '<div class="caption-text">' + captions.ig + '</div>';
+  html += '<div class="caption-meta">' + captions.ig.length + '/2200 chars</div>';
+  html += '<div class="caption-actions"><button class="copy-btn" onclick="copyText(\'' + encIG + '\')">COPY CAPTION</button><button class="copy-btn" onclick="copyText(\'' + captions.igHashtags.replace(/'/g,"\\'") + '\')">COPY HASHTAGS</button></div></div>';
+}
+if (doOF && captions.of) {
+  var encOF = captions.of.replace(/'/g,"\\'");
+  html += '<div class="caption-output"><div class="caption-platform">ONLYFANS</div>';
+  html += '<div class="caption-text">' + captions.of + '</div>';
+  html += '<div class="caption-actions"><button class="copy-btn" onclick="copyText(\'' + encOF + '\')">COPY CAPTION</button></div></div>';
+}
+_captionOutput = html;
+var outEl = document.getElementById('cap-output');
+if (outEl) outEl.innerHTML = html;
+```
+
+} catch(e) { console.warn(‘generateCaption failed’, e); }
+}
+
+function getCaptions(creator, type, vibe, desc) {
+var isIndia = creator === ‘india’;
+var name = isIndia ? ‘India’ : ‘Jada’;
+var handle = isIndia ? ‘@indianiorxo’ : ‘’;
+var descNote = desc ? ’ (’ + desc + ‘)’ : ‘’;
+
+var captions = {x:’’,ig:’’,of:’’,igHashtags:’’};
+var xCaptions = {
+‘Teaser-Flirty’:isIndia?‘You asked for it. I delivered. But you already know what it costs to see the rest 😈 Link in bio.’ : ‘The preview is just the preview. What's inside is for my people only 🔥 DM me.’,
+‘Teaser-Confident’:isIndia?‘Posted something and I don't miss. Period. 61K see the surface — my subscribers see everything.’ : ‘I know exactly what I'm doing. And what's locked is better than what's public. Facts.’,
+‘Teaser-Mysterious’:isIndia?‘Some of you already know. Some of you are about to find out. 👀’ : ‘I'm not going to explain it. You either know or you don't.’,
+‘Teaser-Bold’:isIndia?‘Not for the timid. Not behind a paywall for nothing. My vault earns its price every time.’ : ‘Bold content for bold people. Everything else stays locked.’,
+‘Teaser-Warm’:isIndia?‘Made something I'm actually proud of today. My subscribers get to see it. You could too — link in bio 💙’ : ‘Sometimes I create just because I love it. This is one of those times. For my people.’,
+‘PPV-Flirty’:isIndia?‘New PPV just dropped and I made it specifically for the people who actually want it 😏 Check your inbox.’ : ‘PPV is live. You know what to do. Check your messages 💋’,
+‘PPV-Confident’:isIndia?‘Priced it what it's worth. Delivered what I promised. PPV live now.’ : ‘New PPV. I'm confident in this one. Check your inbox.’,
+‘SubDrive-Flirty’:isIndia?‘Running something special right now — but only if you're actually subscribed 😈 You know the link.’ : ‘Sub drive active. First 20 people get something extra. You know where to go.’,
+‘SubDrive-Confident’:isIndia?‘Growing the subscriber list today. If you're not in, you're missing what's actually good. Link in bio.’ : ‘Building something. If you're subscribed, you're already winning.’,
+‘Vault-Flirty’:isIndia?‘The vault has been updated 👀 $150 for everything. DM me or link in bio. This is the one.’ : ‘Vault update live. $150. Everything. DM if you know what that means.’,
+‘Lifestyle-Warm’:isIndia?‘Real day, real energy. This is what it looks like when I'm actually locked in. 🔥’ : ‘This is me when I'm fully in my element. Grateful for this life fr.’,
+‘Reactivation-Flirty’:isIndia?‘To everyone who's been quiet — I see you. Come back. I've been creating and it's been good 😏’ : ‘For everyone who went quiet — the door is still open. Come back.’
+};
+var key = type + ‘-’ + vibe;
+captions.x = (xCaptions[key]||xCaptions[‘Teaser-Flirty’]);
+
+var igBase = ‘’;
+if (type===‘Teaser’) igBase = isIndia?‘You asked for it. I delivered.\n\nBut the real stuff? That's for the people who are actually serious. I've been creating consistently and my subscribers see everything first — the previews you see here are just the surface.\n\nIf you've been watching from the sidelines, today is the day. Link in bio. You won't regret it 💙\n\nI don't just post — I build content that actually hits. Every single time.\n\n’ + (desc?‘This one: ‘+desc+’\n\n’:’’)+‘Ask me anything in the DMs.’:‘I don't post just to post.\n\nWhen I create something, I create it with intention. What you see here is the beginning — what's locked is worth every dollar.\n\nFor my people who are already in: you already know. For everyone else — the link is in my bio. Come see what you're missing.\n\n’ + (desc?‘This one: ‘+desc+’\n\n’:’’)+‘DM me if you have questions.’;
+else if (type===‘PPV’) igBase = (isIndia?‘New PPV just went live for my subscribers.\n\nI put real work into this one — the kind of content that doesn't belong on a public page. If you're already subscribed, check your inbox. If you're not, this is your sign.\n\n’:‘New PPV live.\n\nI made this specifically for the people who actually show up for me. If you're subscribed, check your messages. If you're not — you know the link.\n\n’) + (desc?‘Content: ‘+desc+’\n\n’:’’) + ‘No previews for this one. Some things are just for my people.’;
+else if (type===‘Vault’) igBase = (isIndia?‘Updated the vault today.\n\n$150 gets you access to everything I've ever created — not just the new stuff. All of it. Every type, every mood, every moment I decided was worth saving.\n\nDM me “vault” or hit the link in bio. This is the best value I offer and I mean that.\n\n’:‘Vault update live.\n\n$150. Everything. If you've been waiting for a reason — this is it. DM me or link in bio.\n\n’) + (desc?‘What's new: ‘+desc+’\n\n’:’’) + ‘Ask me anything in the DMs.’;
+else igBase = isIndia?‘Real day. Real energy. Real content.\n\nThis is what it looks like when I'm actually locked in and creating from a place I care about. Not everything I post is for clicks — some of it is just me, being exactly who I am.\n\nFor the people who've been with me from the beginning: thank you. For the new faces: welcome to my page. You picked the right time to show up.\n\n’ + (desc?‘Today: ‘+desc+’\n\n’:’’)+‘DMs are open.’:‘Here for it.\n\nEvery day I show up, create, and give my people something worth coming back for. That's the commitment I made and I don't break commitments.\n\n’ + (desc?‘Today's content: ‘+desc+’\n\n’:’’) + ‘DM me if you want something specific.’;
+captions.ig = igBase;
+captions.igHashtags = isIndia?’#contentcreator #india #indianiorxo #exclusive #subscribe #fyp #viral #creator #onlyfans #premium #content #model #lifestyle #subscribe #link’:’#contentcreator #jada #exclusive #subscribe #fyp #viral #creator #premium #content #model #lifestyle #link #onlyfans #destiny’;
+
+if (type===‘Teaser’) captions.of = isIndia?‘Hey baby 😏 I just posted something and I think you're going to like it. Check the feed and tell me what you think — and if you want more of this, DM me. I make custom content too 💋’:‘Hey you 🔥 New content is up. Go check the feed. If you want something made just for you, DM me and we figure it out.’;
+else if (type===‘PPV’) captions.of = isIndia?‘New PPV in your inbox right now. I made this one with you in mind 😈 Open it up and let me know what you think. If you want more, you know where to find me.’:‘Check your inbox 💋 New PPV just dropped. Specifically for my people who actually show up. Open it up.’;
+else captions.of = isIndia?‘Hey 👀 Just a quick message — I'm here, I'm creating, and I'm paying attention to who's actually engaged. DM me and let me know what you want to see. I do custom. I deliver fast. And I appreciate you being here.’:‘Hey love — checking in. If you want something specific, just ask. I'm here, I create fast, and I appreciate the support. DM me anytime.’;
+return captions;
+}
+
+// =================== BODY ===================
+function renderBody(container) {
+try {
+var html = renderQuestGroup(BODY_QUESTS);
+container.innerHTML = ‘<div class="tab-panel active">’ + html + ‘</div>’;
+} catch(e) {}
+}
+
+// =================== MIND ===================
+function renderMind(container) {
+try {
+var html = renderQuestGroup(MIND_QUESTS);
+container.innerHTML = ‘<div class="tab-panel active">’ + html + ‘</div>’;
+} catch(e) {}
+}
+
+// =================== LEGACY ===================
+function renderLegacy(container) {
+try {
+var html = ‘’;
+html += renderQuestGroup(LEGACY_QUESTS);
+
+```
+html += '<div class="card">';
+html += '<div class="section-title">FREEDOM MILESTONES</div>';
+var fm = S.freedomMilestones || {};
+for (var i=0;i<FREEDOM_MILESTONES.length;i++) {
+  var m = FREEDOM_MILESTONES[i];
+  var done = fm[m.id];
+  html += '<div class="milestone-item' + (done?' done':'') + '" onclick="milestoneToggle(\'' + m.id + '\')">';
+  html += '<div class="milestone-check">' + (done?'✓':'') + '</div>';
+  html += '<div class="milestone-text">' + m.label + '</div>';
+  html += '<div class="milestone-xp">+' + m.xp + ' XP</div>';
+  html += '</div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">LETTERS TO AMOUR & SIRE</div>';
+html += '<div class="form-row"><textarea id="boys-letter-input" rows="5" placeholder="Write to them. They will read this one day..."></textarea></div>';
+html += '<button class="btn btn-primary" style="width:100%;margin-bottom:12px;" onclick="saveBoysLetter()">SAVE LETTER</button>';
+var letters = S.boysLetters || [];
+for (var li=letters.length-1;li>=Math.max(0,letters.length-3);li--) {
+  var letter = letters[li];
+  html += '<div class="boys-letter"><div class="boys-letter-date">' + (letter.date||'') + '</div><div>' + (letter.text||'').replace(/\n/g,'<br>') + '</div></div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">DAD RETIREMENT FUND</div>';
+html += '<div class="dad-fund" id="dad-fund-display">$' + (S.dadFund||0).toLocaleString() + '</div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:12px;">BUILDING LEGACY</div>';
+html += '<div style="display:flex;gap:8px;">';
+html += '<input type="number" id="dad-fund-input" placeholder="Add amount..." style="flex:1;">';
+html += '<button class="btn btn-sm" style="background:rgba(255,204,68,0.1);border:1px solid rgba(255,204,68,0.3);color:var(--gold);" onclick="addDadFund()">+ ADD</button>';
+html += '</div>';
+html += '</div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderLegacy failed’, e); }
+}
+
+function saveBoysLetter() {
+try {
+var el = document.getElementById(‘boys-letter-input’);
+if (!el||!el.value.trim()) return;
+var letters = S.boysLetters || [];
+letters.push({date:getToday(),text:el.value.trim()});
+S.boysLetters = letters;
+el.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function addDadFund() {
+try {
+var el = document.getElementById(‘dad-fund-input’);
+if (!el||!el.value) return;
+var val = parseFloat(el.value);
+if (isNaN(val)) return;
+S.dadFund = (S.dadFund||0) + val;
+el.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+// =================== BOND ===================
+function renderBond(container) {
+try {
+var html = ‘’;
+html += ‘<div class="bond-banner">’;
+html += ‘<div class="bond-title">KING TATE & HAILEY</div>’;
+html += ‘<div class="bond-sub">TAKING IT SLOW · SHOWING UP · BUILDING SOMETHING REAL</div>’;
+html += ‘</div>’;
+html += ‘<div class="card" style="background:rgba(255,40,120,0.03);border-color:rgba(255,40,120,0.15);">’;
+html += ‘<div style="font-size:13px;color:rgba(232,232,255,0.6);line-height:1.6;">No conflict. No pressure. One genuine moment at a time.</div>’;
+html += ‘</div>’;
+html += renderQuestGroup(BOND_QUESTS);
+html += ‘<div class="card" style="background:rgba(255,40,120,0.04);border-color:rgba(255,40,120,0.1);">’;
+html += ‘<div style="font-size:13px;color:rgba(232,232,255,0.7);line-height:1.6;font-style:italic;">Protecting this relationship protects your sons. Amour and Sire need both parents steady.</div>’;
+html += ‘</div>’;
+container.innerHTML = ‘<div class="tab-panel active">’ + html + ‘</div>’;
+} catch(e) {}
+}
+
+// =================== VAULT ===================
+function renderVault(container) {
+try {
+var totalRev = S.totalRevenue || 2000;
+var operating = Math.round(totalRev * 0.6);
+var savings = Math.round(totalRev * 0.3);
+var give = Math.round(totalRev * 0.1);
+var incomeLog = S.incomeLog || [];
+var ivyPct = Math.min(100, Math.round(((S.ivyGreen||0)/4000)*100));
+
+```
+var html = '';
+html += '<div class="revenue-card">';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--green);letter-spacing:3px;">TOTAL LOGGED REVENUE</div>';
+html += '<div class="revenue-big">$' + totalRev.toLocaleString() + '</div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.3);letter-spacing:2px;">60 / 30 / 10 SPLIT</div>';
+html += '<div class="split-grid">';
+html += '<div class="split-box"><div class="split-label">60% OPERATING</div><div class="split-val">$' + operating.toLocaleString() + '</div><div style="font-size:10px;color:rgba(232,232,255,0.4);">Chime</div></div>';
+html += '<div class="split-box"><div class="split-label">30% SAVINGS</div><div class="split-val">$' + savings.toLocaleString() + '</div><div style="font-size:10px;color:rgba(232,232,255,0.4);">Chime Vault</div></div>';
+html += '<div class="split-box"><div class="split-label">10% GIVE</div><div class="split-val">$' + give.toLocaleString() + '</div><div style="font-size:10px;color:rgba(232,232,255,0.4);"></div></div>';
+html += '</div></div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">LOG INCOME</div>';
+html += '<div class="form-row"><label>SOURCE</label><input type="text" id="income-source" placeholder="India DMs, Custom content, etc..."></div>';
+html += '<div class="form-row-2"><div><label>AMOUNT</label><input type="number" id="income-amount" placeholder="$0.00"></div><div><label>NOTE</label><input type="text" id="income-note" placeholder="Optional note..."></div></div>';
+html += '<button class="btn btn-green" style="width:100%;" onclick="logIncome()">+ LOG INCOME</button>';
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">INCOME LOG</div>';
+var last12 = incomeLog.slice(-12).reverse();
+if (last12.length === 0) {
+  html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:10px;color:rgba(232,232,255,0.3);text-align:center;padding:16px;">No income logged yet. Every dollar counts.</div>';
+}
+for (var ii=0;ii<last12.length;ii++) {
+  var entry = last12[ii];
+  html += '<div class="income-log-item">';
+  html += '<div><div class="income-source">' + (entry.source||'') + '</div><div class="income-date">' + (entry.date||'') + (entry.note?' · '+entry.note:'') + '</div></div>';
+  html += '<div class="income-amount">$' + (entry.amount||0).toLocaleString() + '</div>';
+  html += '</div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">IVY GREEN FUND</div>';
+html += '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">';
+html += '<div class="ivy-saved">$' + (S.ivyGreen||0).toLocaleString() + '</div>';
+html += '<div class="ivy-goal">/ $4,000</div>';
+html += '</div>';
+html += '<div class="progress-bar-wrap" style="height:12px;"><div class="progress-bar progress-green" style="width:' + ivyPct + '%;"></div></div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-bottom:10px;margin-top:4px;">' + ivyPct + '% · Hackensack NJ · $2,500/mo income req</div>';
+html += '<div style="display:flex;gap:8px;">';
+html += '<input type="number" id="ivy-input" placeholder="Add to fund..." style="flex:1;">';
+html += '<button class="btn btn-green btn-sm" onclick="addIvy()">+ ADD</button>';
+html += '</div></div>';
+
+html += '<div class="card" style="background:rgba(255,204,68,0.03);border-color:rgba(255,204,68,0.15);">';
+html += '<div class="section-title">DAD RETIREMENT</div>';
+html += '<div class="dad-fund">$' + (S.dadFund||0).toLocaleString() + '</div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:10px;">BUILDING LEGACY</div>';
+html += '<div style="display:flex;gap:8px;">';
+html += '<input type="number" id="dad-fund-input-vault" placeholder="Add amount..." style="flex:1;">';
+html += '<button class="btn btn-sm" style="background:rgba(255,204,68,0.1);border:1px solid rgba(255,204,68,0.3);color:var(--gold);" onclick="addDadFundVault()">+ ADD</button>';
+html += '</div></div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">REVENUE MILESTONES</div>';
+for (var rmi=0;rmi<REVENUE_MILESTONES.length;rmi++) {
+  var rm = REVENUE_MILESTONES[rmi];
+  var reached = totalRev >= rm.target;
+  var pct = Math.min(100,Math.round((totalRev/rm.target)*100));
+  html += '<div class="revenue-milestone' + (reached?' reached':'') + '">';
+  html += '<div style="display:flex;justify-content:space-between;"><div class="rm-label">' + (reached?'✓ ':'') + rm.label + '</div><div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);">$' + rm.target.toLocaleString() + '</div></div>';
+  html += '<div class="rm-bar-wrap"><div class="rm-bar" style="width:' + pct + '%;"></div></div>';
+  html += '</div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">INVOICE GENERATOR</div>';
+html += '<div class="form-row"><label>CREATOR NAME</label><input type="text" id="inv-creator" placeholder="India / Jada..."></div>';
+html += '<div class="form-row-2"><div><label>MONTH</label><input type="text" id="inv-month" placeholder="April 2025"></div><div><label>TOTAL REVENUE</label><input type="number" id="inv-rev" placeholder="$0.00"></div></div>';
+html += '<button class="btn btn-ghost" style="width:100%;margin-bottom:10px;" onclick="generateInvoice()">GENERATE INVOICE</button>';
+html += '<div id="invoice-output"></div>';
+html += '</div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderVault failed’, e); }
+}
+
+function logIncome() {
+try {
+var srcEl = document.getElementById(‘income-source’);
+var amtEl = document.getElementById(‘income-amount’);
+var noteEl = document.getElementById(‘income-note’);
+if (!amtEl||!amtEl.value) { alert(‘Enter an amount.’); return; }
+var amt = parseFloat(amtEl.value);
+if (isNaN(amt)) return;
+var log = S.incomeLog || [];
+log.push({source:(srcEl||{}).value||’’,amount:amt,note:(noteEl||{}).value||’’,date:getToday()});
+S.incomeLog = log;
+S.totalRevenue = (S.totalRevenue||0) + amt;
+if (srcEl) srcEl.value=’’;
+if (amtEl) amtEl.value=’’;
+if (noteEl) noteEl.value=’’;
+saveState(); renderActiveTab(); renderHunterCard();
+} catch(e) {}
+}
+
+function addIvy() {
+try {
+var el = document.getElementById(‘ivy-input’);
+if (!el||!el.value) return;
+var val = parseFloat(el.value);
+if (isNaN(val)) return;
+S.ivyGreen = (S.ivyGreen||0) + val;
+el.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function addDadFundVault() {
+try {
+var el = document.getElementById(‘dad-fund-input-vault’);
+if (!el||!el.value) return;
+var val = parseFloat(el.value);
+if (isNaN(val)) return;
+S.dadFund = (S.dadFund||0) + val;
+el.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function generateInvoice() {
+try {
+var cEl = document.getElementById(‘inv-creator’);
+var mEl = document.getElementById(‘inv-month’);
+var rEl = document.getElementById(‘inv-rev’);
+if (!rEl||!rEl.value) { alert(‘Enter revenue amount.’); return; }
+var rev = parseFloat(rEl.value);
+if (isNaN(rev)) return;
+var creatorShare = Math.round(rev * 0.65);
+var veldtShare = Math.round(rev * 0.35);
+var creatorName = (cEl||{}).value || ‘Creator’;
+var month = (mEl||{}).value || ‘Current Month’;
+var html = ‘<div class="invoice-output">’;
+html += ‘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>’;
+html += ‘VELDT MANAGEMENT<br>’;
+html += ‘Paterson, NJ<br>’;
+html += ‘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>’;
+html += ’INVOICE — ’ + month.toUpperCase() + ‘<br>’;
+html += ‘Creator: ’ + creatorName.toUpperCase() + ‘<br>’;
+html += ‘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>’;
+html += ‘Total Revenue: $’ + rev.toLocaleString() + ‘<br>’;
+html += ‘<br>’;
+html += ‘Veldt Management (35%): $’ + veldtShare.toLocaleString() + ‘<br>’;
+html += creatorName + ’ (65%): $’ + creatorShare.toLocaleString() + ‘<br>’;
+html += ‘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>’;
+html += ‘Payment: CashApp / Apple Pay<br>’;
+html += ‘Due upon receipt.<br>’;
+html += ‘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>’;
+html += ‘</div>’;
+var outEl = document.getElementById(‘invoice-output’);
+if (outEl) outEl.innerHTML = html;
+} catch(e) {}
+}
+
+// =================== CODE ===================
+function renderCode(container) {
+try {
+var html = ‘’;
+html += ‘<div class="card">’;
+html += ‘<div class="section-title">THE 10 LAWS OF SOVEREIGN</div>’;
+for (var li=0;li<THE_LAWS.length;li++) {
+var law = THE_LAWS[li];
+html += ‘<div class="law-card">’;
+html += ‘<div class="law-num">’ + law.num + ‘</div>’;
+html += ‘<div class="law-title">’ + law.title + ‘</div>’;
+html += ‘<div class="law-desc">’ + law.desc + ‘</div>’;
+html += ‘</div>’;
+}
+html += ‘</div>’;
+
+```
+html += '<div class="card">';
+html += '<div class="section-title">PROJECT DIRECT CODE</div>';
+for (var pi=0;pi<PROJECT_DIRECT.length;pi++) {
+  html += '<div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;color:rgba(232,232,255,0.8);">';
+  html += '<span style="color:var(--blue);font-family:\'Share Tech Mono\',monospace;font-size:9px;margin-right:8px;">' + (pi+1) + '.</span>' + PROJECT_DIRECT[pi];
+  html += '</div>';
+}
+html += '</div>';
+
+html += renderQuestGroup(CODE_QUESTS);
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) {}
+}
+
+// =================== JOURNAL ===================
+var _journalPromptIdx = 0;
+
+function renderJournal(container) {
+try {
+_journalPromptIdx = S.journalPromptIdx || 0;
+var prompt = JOURNAL_PROMPTS[_journalPromptIdx % JOURNAL_PROMPTS.length];
+var html = ‘’;
+
+```
+html += '<div class="card">';
+html += '<div class="section-title">MAIN JOURNAL</div>';
+html += '<div class="journal-prompt">' + prompt + '</div>';
+html += '<textarea id="j-main" rows="6" placeholder="Write here...">' + (S.journalMain||'').replace(/</g,'&lt;') + '</textarea>';
+html += '<div style="display:flex;gap:8px;margin-top:8px;">';
+html += '<button class="btn btn-ghost btn-sm" onclick="newJournalPrompt()">NEW PROMPT</button>';
+html += '<button class="btn btn-primary btn-sm" onclick="saveJournalMain()">SAVE</button>';
+html += '</div></div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">GRATITUDE</div>';
+html += '<textarea id="j-grat" rows="4" placeholder="3 genuine things you are grateful for...">' + (S.journalGratitude||'').replace(/</g,'&lt;') + '</textarea>';
+html += '<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveJournalGrat()">SAVE</button>';
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">TODAY\'S WINS</div>';
+html += '<textarea id="j-wins" rows="4" placeholder="What did I actually accomplish today...">' + (S.journalWins||'').replace(/</g,'&lt;') + '</textarea>';
+html += '<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveJournalWins()">SAVE</button>';
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">SHADOW SELF LOG</div>';
+html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.4);margin-bottom:8px;letter-spacing:2px;">WHERE THE SHADOW SHOWED UP TODAY — HONEST</div>';
+html += '<textarea id="j-shadow" rows="4" placeholder="Name it honestly. The shadow you name loses power...">' + (S.journalShadow||'').replace(/</g,'&lt;') + '</textarea>';
+html += '<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveJournalShadow()">SAVE</button>';
+var history = S.journalHistory || [];
+if (history.length > 0) {
+  html += '<div class="journal-history">';
+  html += '<div style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:rgba(232,232,255,0.3);letter-spacing:2px;margin:10px 0 6px;">HISTORY</div>';
+  var last5 = history.slice(-5).reverse();
+  for (var ji=0;ji<last5.length;ji++) {
+    var entry = last5[ji];
+    html += '<div class="journal-entry"><div class="journal-entry-date">' + (entry.date||'') + '</div><div class="journal-entry-text">' + (entry.text||'').replace(/</g,'&lt;') + '</div></div>';
+  }
+  html += '</div>';
+}
+html += '</div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderJournal failed’, e); }
+}
+
+function newJournalPrompt() {
+try {
+S.journalPromptIdx = ((S.journalPromptIdx||0) + 1) % JOURNAL_PROMPTS.length;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function saveJournalMain() {
+try {
+var el = document.getElementById(‘j-main’);
+if (!el) return;
+S.journalMain = el.value;
+saveState(); alert(‘Journal saved.’);
+} catch(e) {}
+}
+
+function saveJournalGrat() {
+try {
+var el = document.getElementById(‘j-grat’);
+if (!el) return;
+S.journalGratitude = el.value;
+saveState(); alert(‘Gratitude saved.’);
+} catch(e) {}
+}
+
+function saveJournalWins() {
+try {
+var el = document.getElementById(‘j-wins’);
+if (!el) return;
+S.journalWins = el.value;
+saveState(); alert(‘Wins saved.’);
+} catch(e) {}
+}
+
+function saveJournalShadow() {
+try {
+var el = document.getElementById(‘j-shadow’);
+if (!el||!el.value.trim()) return;
+var history = S.journalHistory || [];
+history.push({date:getToday(),text:el.value.trim()});
+S.journalHistory = history;
+S.journalShadow = ‘’;
+el.value = ‘’;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+// =================== SOVEREIGN ===================
+function renderSovereign(container) {
+try {
+var day = getDayOfWeek();
+var affSet = S.affirmationSet || day;
+var aff4 = [];
+for (var ai=0;ai<4;ai++) {
+aff4.push(AFFIRMATIONS[(affSet*4+ai) % AFFIRMATIONS.length]);
+}
+var sPromptIdx = S.sovereignPromptIdx || 0;
+var sPrompt = JOURNAL_PROMPTS[sPromptIdx % JOURNAL_PROMPTS.length];
+
+```
+var html = '';
+html += '<div class="card">';
+html += '<div class="section-title">DAILY RATING</div>';
+html += '<div class="rate-btns" id="daily-rating-btns">';
+for (var r=1;r<=10;r++) {
+  var rSel = (S.dailyRating||0) === r ? ' selected' : '';
+  html += '<div class="rate-btn' + rSel + '" onclick="setDailyRating(' + r + ')">' + r + '</div>';
+}
+html += '</div></div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">AFFIRMATIONS</div>';
+for (var afi=0;afi<aff4.length;afi++) {
+  html += '<div class="affirmation-text">' + aff4[afi] + '</div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">WEEKLY ASSESSMENT</div>';
+var domains = ['Veldt Operations','Outreach & DMs','Content Quality','Body & Health','Mental Clarity','Fatherhood — Amour & Sire','Financial Discipline','Sovereign Mindset'];
+var weeklyRatings = S.weeklyRatings || {};
+for (var di=0;di<domains.length;di++) {
+  var domKey = 'dom' + di;
+  var domVal = weeklyRatings[domKey] || 0;
+  html += '<div class="domain-assess">';
+  html += '<div class="domain-label">' + domains[di] + '</div>';
+  html += '<div class="domain-btns">';
+  for (var dv=1;dv<=10;dv++) {
+    var dvSel = domVal === dv ? ' selected' : '';
+    html += '<div class="domain-rate-btn' + dvSel + '" onclick="setDomainRating(\'' + domKey + '\',' + dv + ')">' + dv + '</div>';
+  }
+  html += '</div></div>';
+}
+html += '</div>';
+
+html += '<div class="card">';
+html += '<div class="section-title">SOVEREIGN PROMPTS</div>';
+html += '<div class="journal-prompt">' + sPrompt + '</div>';
+html += '<textarea id="sov-response" rows="5" placeholder="Your response...">' + (S.sovereignResponse||'').replace(/</g,'&lt;') + '</textarea>';
+html += '<div style="display:flex;gap:8px;margin-top:8px;">';
+html += '<button class="btn btn-ghost btn-sm" onclick="newSovPrompt()">NEW PROMPT</button>';
+html += '<button class="btn btn-primary btn-sm" onclick="saveSovResponse()">SAVE</button>';
+html += '</div></div>';
+
+container.innerHTML = '<div class="tab-panel active">' + html + '</div>';
+```
+
+} catch(e) { console.warn(‘renderSovereign failed’, e); }
+}
+
+function setDailyRating(val) {
+try { S.dailyRating = val; saveState(); renderActiveTab(); } catch(e) {}
+}
+
+function setDomainRating(key, val) {
+try {
+var wr = S.weeklyRatings || {};
+wr[key] = val;
+S.weeklyRatings = wr;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function newSovPrompt() {
+try {
+S.sovereignPromptIdx = ((S.sovereignPromptIdx||0) + 1) % JOURNAL_PROMPTS.length;
+saveState(); renderActiveTab();
+} catch(e) {}
+}
+
+function saveSovResponse() {
+try {
+var el = document.getElementById(‘sov-response’);
+if (!el) return;
+S.sovereignResponse = el.value;
+saveState(); alert(‘Response saved.’);
+} catch(e) {}
+}
+
+// INIT NAV
+function initNav() {
+try {
+var tabBar = document.getElementById(‘tab-bar’);
+var bottomNav = document.getElementById(‘bottom-nav’);
+if (!tabBar||!bottomNav) return;
+var tabHtml = ‘’;
+var bnavHtml = ‘’;
+for (var ti=0;ti<TABS.length;ti++) {
+var t = TABS[ti];
+var activeClass = t.id === _activeTab ? ’ active’ : ‘’;
+tabHtml += ‘<button class="tab-btn' + activeClass + '" data-tab="' + t.id + '" onclick="switchTab(\'' + t.id + '\')">’ + t.label + ‘</button>’;
+bnavHtml += ‘<button class="bnav-btn' + activeClass + '" data-tab="' + t.id + '" onclick="switchTab(\'' + t.id + '\')">’;
+bnavHtml += ‘<span class="bicon">’ + t.icon + ‘</span>’;
+bnavHtml += ‘</button>’;
+}
+tabBar.innerHTML = tabHtml;
+bottomNav.innerHTML = bnavHtml;
+} catch(e) { console.warn(‘initNav failed’, e); }
+}
+
+// LOADER
+function initLoader() {
+try {
+var day = getDayOfWeek();
+var quote = DAILY_QUOTES[day % DAILY_QUOTES.length];
+var quoteEl = document.getElementById(‘loader-quote’);
+if (quoteEl) quoteEl.textContent = ‘”’ + quote + ‘”’;
+
+```
+var loader = document.getElementById('loader');
+if (loader) {
+  loader.addEventListener('click', function() { dismissLoader(); });
+}
+
+setTimeout(function() { dismissLoader(); }, 3500);
+setTimeout(function() {
+  var l = document.getElementById('loader');
+  if (l) l.style.display = 'none';
+}, 6000);
+```
+
+} catch(e) { console.warn(‘initLoader failed’, e); }
+}
+
+function dismissLoader() {
+try {
+var loader = document.getElementById(‘loader’);
+if (loader) {
+loader.style.opacity = ‘0’;
+loader.style.transition = ‘opacity 0.5s’;
+setTimeout(function() {
+loader.classList.add(‘hide’);
+loader.style.display = ‘none’;
+}, 500);
+}
+playSound(‘awaken’);
+} catch(e) {
+try {
+var l = document.getElementById(‘loader’);
+if (l) l.style.display = ‘none’;
+} catch(e2) {}
+}
+}
+
+// MAIN INIT
+document.addEventListener(‘DOMContentLoaded’, function() {
+try { loadState(); } catch(e) { console.warn(‘loadState step failed’, e); }
+try { checkDailyReset(); } catch(e) { console.warn(‘checkDailyReset step failed’, e); }
+try { initLoader(); } catch(e) { console.warn(‘initLoader step failed’, e); }
+try { initNav(); } catch(e) { console.warn(‘initNav step failed’, e); }
+try { _prevLevel = calcLevel(calcTotalXP()); renderHunterCard(); } catch(e) { console.warn(‘renderHunterCard step failed’, e); }
+try { renderActiveTab(); } catch(e) { console.warn(‘renderActiveTab step failed’, e); }
+});
+</script>
+
+</body>
+</html>
